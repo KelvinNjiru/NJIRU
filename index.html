@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NJIRU — Full Site Preview (Main Site &amp; Remote Internships)</title>
+  <meta name="description" content="Complete interactive preview of NJIRU: Business Establishment, Websites, M-Pesa, Networks &amp; Automation in Nairobi, plus Remote Technical Internships for Nigerian applicants." />
+  <meta property="og:title" content="NJIRU — Business, connected." />
+  <meta property="og:description" content="One technical partner to set up, connect, and run your business — plus part-time remote internships for Nigerian technical builders." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            graphite: {
+              bg: '#151719',
+              surface: '#1D2225',
+              elevated: '#252B2F',
+              border: '#363D41',
+            },
+            ink: {
+              primary: '#F1F2F0',
+              secondary: '#A9B0B3',
+              muted: '#7C8589',
+            },
+            silver: '#C4C9CB',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-graphite-bg text-ink-primary font-sans antialiased flex flex-col min-h-screen selection:bg-silver selection:text-graphite-bg overflow-x-hidden">
+
+  <!-- ============================================================
+       STICKY NAVIGATION HEADER
+       ============================================================ -->
+  <header class="sticky top-0 z-40 bg-graphite-bg/95 backdrop-blur-sm border-b border-graphite-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Original Restored Geometric N Monogram + NJIRU. Wordmark -->
+      <a href="#intro" onclick="navigateTo('main', 'intro'); return false;" class="inline-flex items-center gap-2.5 select-none shrink-0 focus:outline-none" aria-label="NJIRU Home">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 sm:w-[26px] sm:h-[26px] shrink-0" aria-hidden="true">
+          <path d="M14 52V12L44 48V12" stroke="#F1F2F0" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter" />
+          <path d="M20 52V20L50 56V12" stroke="#F1F2F0" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" />
+          <path d="M14 52H20" stroke="#F1F2F0" stroke-width="3" stroke-linecap="square" />
+          <path d="M44 12H50" stroke="#F1F2F0" stroke-width="3" stroke-linecap="square" />
+          <line x1="17" y1="15" x2="47" y2="51" stroke="#C4C9CB" stroke-width="2.4" stroke-linecap="square" />
+        </svg>
+        <span class="font-semibold tracking-[0.24em] text-[15px] text-ink-primary leading-none">NJIRU.</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+        <a href="#solutions" onclick="navigateTo('main', 'solutions'); return false;" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">What We Do</a>
+        <a href="#scenarios" onclick="navigateTo('main', 'scenarios'); return false;" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">Use Cases</a>
+        <a href="#delivery" onclick="navigateTo('main', 'delivery'); return false;" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">How We Deliver</a>
+        <a href="#internships" id="nav-internships" onclick="navigateTo('internships'); return false;" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">Internships</a>
+        <a href="#contact" onclick="navigateTo('main', 'contact'); return false;" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">Contact</a>
+      </nav>
+
+      <!-- Primary CTA & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a
+          id="header-cta"
+          href="#contact"
+          onclick="handleHeaderCta(); return false;"
+          class="hidden sm:inline-flex items-center justify-center h-9 px-4 border border-silver bg-silver text-graphite-bg text-[11px] font-mono font-medium uppercase tracking-[0.08em] hover:bg-ink-primary hover:border-ink-primary transition-colors"
+        >
+          Start a Project
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="lg:hidden inline-flex items-center justify-center w-9 h-9 border border-graphite-border bg-graphite-surface text-ink-primary hover:border-silver transition-colors cursor-pointer"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Menu Drawer -->
+    <nav id="mobile-nav" class="hidden lg:hidden border-t border-graphite-border bg-graphite-surface" aria-label="Mobile Navigation">
+      <div class="grid grid-cols-2 divide-x divide-y divide-graphite-border">
+        <a href="#solutions" onclick="navigateTo('main', 'solutions'); closeMobileMenu(); return false;" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-primary hover:bg-graphite-elevated">What We Do</a>
+        <a href="#scenarios" onclick="navigateTo('main', 'scenarios'); closeMobileMenu(); return false;" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-primary hover:bg-graphite-elevated">Use Cases</a>
+        <a href="#delivery" onclick="navigateTo('main', 'delivery'); closeMobileMenu(); return false;" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-primary hover:bg-graphite-elevated">How We Deliver</a>
+        <a href="#internships" onclick="navigateTo('internships'); closeMobileMenu(); return false;" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-primary hover:bg-graphite-elevated">Internships</a>
+        <a href="#contact" onclick="navigateTo('main', 'contact'); closeMobileMenu(); return false;" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-primary hover:bg-graphite-elevated col-span-2">Contact</a>
+      </div>
+      <div class="p-3 border-t border-graphite-border bg-graphite-bg">
+        <a
+          id="mobile-header-cta"
+          href="#contact"
+          onclick="handleHeaderCta(); closeMobileMenu(); return false;"
+          class="w-full h-10 bg-silver text-graphite-bg font-mono text-[11px] font-medium uppercase tracking-[0.08em] flex items-center justify-center gap-2"
+        >
+          Start a Project
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Subtle Notification Banner -->
+  <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm border border-silver bg-graphite-elevated text-ink-primary px-4 py-3 font-mono text-[11px] flex items-center gap-3">
+    <span class="w-1.5 h-1.5 bg-silver shrink-0"></span>
+    <span id="toast-text">Action ready.</span>
+  </div>
+
+  <!-- ============================================================
+       VIEW 1: MAIN SITE (index.html)
+       ============================================================ -->
+  <main id="main-site-view" class="flex-1">
+
+    <!-- 1. Hero (#intro) -->
+    <section id="intro" class="border-b border-graphite-border bg-graphite-bg scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+          <div class="lg:col-span-8">
+            <div class="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted mb-6">
+              <span class="w-1.5 h-1.5 bg-silver inline-block shrink-0"></span>
+              <span>NJIRU</span>
+              <span class="text-graphite-border">|</span>
+              <span class="text-silver">NAIROBI, KENYA</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[60px] font-medium tracking-[-0.035em] text-ink-primary leading-[1.06]">
+              One technical partner to set up, connect, and run your business.
+            </h1>
+
+            <p class="mt-6 text-[15px] sm:text-base text-ink-secondary max-w-2xl leading-relaxed">
+              We build business websites, integrate M-Pesa, configure office networks and Wi-Fi, and automate workflows with Python and cloud systems. If you are launching from scratch, we also coordinate business registration, tax setup, and connectivity with qualified partners so you deal with one clear point of contact.
+            </p>
+
+            <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <a
+                href="#contact"
+                onclick="scrollToSection('contact'); return false;"
+                class="h-12 px-7 bg-silver text-graphite-bg font-mono text-[12px] font-medium uppercase tracking-[0.08em] inline-flex items-center justify-center gap-2 hover:bg-ink-primary transition-colors"
+              >
+                Start a Project
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+              <a
+                href="#solutions"
+                onclick="scrollToSection('solutions'); return false;"
+                class="h-12 px-7 border border-graphite-border bg-transparent text-ink-primary font-mono text-[12px] uppercase tracking-[0.08em] inline-flex items-center justify-center gap-2 hover:border-silver transition-colors"
+              >
+                See What We Build &amp; Fix
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Sidebar -->
+          <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-graphite-border pt-6 lg:pt-0 lg:pl-8">
+            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted block mb-2.5">
+              What You Can Hire Us For
+            </span>
+            <p class="text-[15px] font-medium text-ink-primary leading-snug">
+              Full launch setups or single-service upgrades—no bundled bloat required.
+            </p>
+
+            <div class="mt-6 pt-5 border-t border-graphite-border space-y-3.5 font-mono text-[11px]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-ink-muted uppercase tracking-[0.08em]">Web &amp; Payments</span>
+                <span class="text-silver">Sites · E-commerce · M-Pesa</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-graphite-border">
+                <span class="text-ink-muted uppercase tracking-[0.08em]">Networks</span>
+                <span class="text-silver">Office Wi-Fi · Routers · LAN</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-graphite-border">
+                <span class="text-ink-muted uppercase tracking-[0.08em]">Systems</span>
+                <span class="text-silver">Python · Linux · Docker · Cloud</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. What We Do (#solutions) -->
+    <section id="solutions" class="border-b border-graphite-border bg-graphite-surface scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="max-w-2xl mb-12">
+          <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver mb-3">
+            01 / SERVICES &amp; PATHWAYS
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-ink-primary">
+            Pick a full setup or just the piece you need.
+          </h2>
+          <p class="mt-3 text-[15px] text-ink-secondary leading-relaxed">
+            Whether you are opening your first shop or fixing slow Wi-Fi and manual spreadsheets in an active business, each track maps to clear deliverables.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-graphite-border">
+          <!-- 01 — ESTABLISH -->
+          <article class="p-7 sm:p-9 border-r border-b border-graphite-border bg-graphite-bg flex flex-col justify-between gap-8">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-silver">01 — ESTABLISH</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">New Businesses</span>
+              </div>
+              <h3 class="mt-3 text-2xl font-medium tracking-tight text-ink-primary">
+                Launch with your foundations ready.
+              </h3>
+              <p class="mt-2 text-[14px] text-ink-secondary leading-relaxed">
+                For founders getting off the ground who need registration, digital presence, and basic connectivity organized without chasing separate vendors.
+              </p>
+
+              <ul class="mt-6 pt-5 border-t border-graphite-border space-y-2.5 font-mono text-[12px] text-ink-secondary">
+                <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Business &amp; tax registration coordination via qualified third-party professionals</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Custom domain, business email &amp; starter website</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>WhatsApp Business &amp; Google Business Profile setup</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Initial router, Wi-Fi &amp; workspace connectivity</span></li>
+              </ul>
+            </div>
+
+            <div>
+              <a
+                href="#contact"
+                onclick="presetInquiry('Starting a Business', 'Starting'); return false;"
+                class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-primary border-b border-silver pb-1 hover:text-silver transition-colors"
+              >
+                Start with ESTABLISH
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- 02 — CONNECT -->
+          <article class="p-7 sm:p-9 border-r border-b border-graphite-border bg-graphite-bg flex flex-col justify-between gap-8">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-silver">02 — CONNECT</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">Web, Payments &amp; LAN</span>
+              </div>
+              <h3 class="mt-3 text-2xl font-medium tracking-tight text-ink-primary">
+                Connect customers, payments, and office networks.
+              </h3>
+              <p class="mt-2 text-[14px] text-ink-secondary leading-relaxed">
+                For businesses that need a working storefront or site, reliable M-Pesa checkout/workflows, and stable office Wi-Fi and routing.
+              </p>
+
+              <ul class="mt-6 pt-5 border-t border-graphite-border space-y-2.5 font-mono text-[12px] text-ink-secondary">
+                <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Business websites, landing pages &amp; e-commerce</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>M-Pesa payment integration &amp; order/inquiry flows</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Office Wi-Fi, LAN cabling/layout &amp; router configuration</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>ISP coordination, domain DNS &amp; business email</span></li>
+              </ul>
+            </div>
+
+            <div>
+              <a
+                href="#contact"
+                onclick="presetInquiry('CONNECT', 'Existing'); return false;"
+                class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-primary border-b border-silver pb-1 hover:text-silver transition-colors"
+              >
+                Start with CONNECT
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- 03 — SCALE -->
+          <article class="p-7 sm:p-9 border-r border-b border-graphite-border bg-graphite-bg flex flex-col justify-between gap-8">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-silver">03 — SCALE</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">Software, Automation &amp; Cloud</span>
+              </div>
+              <h3 class="mt-3 text-2xl font-medium tracking-tight text-ink-primary">
+                Replace manual bottlenecks with software &amp; automation.
+              </h3>
+              <p class="mt-2 text-[14px] text-ink-secondary leading-relaxed">
+                For growing operations that want custom web tools, automated reporting, API connections, and containerized or cloud infrastructure.
+              </p>
+
+              <ul class="mt-6 pt-5 border-t border-graphite-border space-y-2.5 font-mono text-[12px] text-ink-secondary">
+                <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Custom web apps, internal tools &amp; live dashboards</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Python scripts for data processing, alerts &amp; task automation</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Third-party API &amp; payment webhook integrations</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Linux servers, Docker, cloud setups, monitoring &amp; security basics</span></li>
+              </ul>
+            </div>
+
+            <div>
+              <a
+                href="#contact"
+                onclick="presetInquiry('SCALE', 'Existing'); return false;"
+                class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-primary border-b border-silver pb-1 hover:text-silver transition-colors"
+              >
+                Start with SCALE
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- 04 — NJIRU CARE -->
+          <article class="p-7 sm:p-9 border-r border-b border-graphite-border bg-graphite-bg flex flex-col justify-between gap-8">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-silver">04 — NJIRU CARE</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">Ongoing Maintenance</span>
+              </div>
+              <h3 class="mt-3 text-2xl font-medium tracking-tight text-ink-primary">
+                Keep your site, network, and apps running smoothly.
+              </h3>
+              <p class="mt-2 text-[14px] text-ink-secondary leading-relaxed">
+                For teams that don't want things breaking silently after launch—structured upkeep, troubleshooting, and backup checks on agreed terms.
+              </p>
+
+              <ul class="mt-6 pt-5 border-t border-graphite-border space-y-2.5 font-mono text-[12px] text-ink-secondary">
+                <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Website updates, bug fixes &amp; software maintenance</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Domain renewals, DNS &amp; hosting coordination</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Router, server &amp; network fault troubleshooting</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Scheduled backup verification &amp; agreed support windows</span></li>
+              </ul>
+            </div>
+
+            <div>
+              <a
+                href="#contact"
+                onclick="presetInquiry('NJIRU Care', 'Existing'); return false;"
+                class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-primary border-b border-silver pb-1 hover:text-silver transition-colors"
+              >
+                Start with NJIRU CARE
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Real Use Cases (#scenarios) -->
+    <section id="scenarios" class="border-b border-graphite-border bg-graphite-bg scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="max-w-2xl mb-12">
+          <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver mb-3">
+            02 / TYPICAL ENGAGEMENTS
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-ink-primary">
+            What solving real bottlenecks looks like.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 border-t border-l border-graphite-border">
+          <div class="p-7 border-r border-b border-graphite-border bg-graphite-surface">
+            <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-silver">Scenario 01 — New Venture</span>
+            <h3 class="mt-3 text-xl font-medium text-ink-primary">Launching without juggling 5 contacts</h3>
+            <p class="mt-4 text-[11px] text-ink-muted font-mono uppercase tracking-[0.08em]">Problem</p>
+            <p class="mt-1 text-[14px] text-ink-secondary leading-relaxed">
+              A founder has an idea and budget, but doesn't know where to start with registration, domain/email, a basic website, and getting found on Google and WhatsApp.
+            </p>
+            <p class="mt-4 text-[11px] text-ink-muted font-mono uppercase tracking-[0.08em]">What NJIRU Delivers</p>
+            <p class="mt-1 text-[14px] text-ink-primary leading-relaxed">
+              Coordinates registration and tax setup with qualified partners while building the domain, email, web presence, WhatsApp/Google profile, and basic connectivity.
+            </p>
+          </div>
+
+          <div class="p-7 border-r border-b border-graphite-border bg-graphite-surface">
+            <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-silver">Scenario 02 — Commerce &amp; Payments</span>
+            <h3 class="mt-3 text-xl font-medium text-ink-primary">Turning DMs &amp; manual logs into orders</h3>
+            <p class="mt-4 text-[11px] text-ink-muted font-mono uppercase tracking-[0.08em]">Problem</p>
+            <p class="mt-1 text-[14px] text-ink-secondary leading-relaxed">
+              An active shop or service business relies on scattered chats and manual payment checks, slowing down customer orders and daily reconciliation.
+            </p>
+            <p class="mt-4 text-[11px] text-ink-muted font-mono uppercase tracking-[0.08em]">What NJIRU Delivers</p>
+            <p class="mt-1 text-[14px] text-ink-primary leading-relaxed">
+              Builds a clean web storefront or inquiry portal with M-Pesa integration, automated status tracking, and structured reporting dashboards.
+            </p>
+          </div>
+
+          <div class="p-7 border-r border-b border-graphite-border bg-graphite-surface">
+            <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-silver">Scenario 03 — Office &amp; Ops</span>
+            <h3 class="mt-3 text-xl font-medium text-ink-primary">Fixing dead zones, routers &amp; repetitive tasks</h3>
+            <p class="mt-4 text-[11px] text-ink-muted font-mono uppercase tracking-[0.08em]">Problem</p>
+            <p class="mt-1 text-[14px] text-ink-secondary leading-relaxed">
+              A school, clinic, or office has spotty Wi-Fi, misconfigured routers, or staff spending hours copying data between spreadsheets and tools.
+            </p>
+            <p class="mt-4 text-[11px] text-ink-muted font-mono uppercase tracking-[0.08em]">What NJIRU Delivers</p>
+            <p class="mt-1 text-[14px] text-ink-primary leading-relaxed">
+              Reconfigures routers and Wi-Fi coverage, sets up monitoring and Linux/Docker services, and writes Python scripts to automate routine workflows.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How We Deliver (#delivery) -->
+    <section id="delivery" class="border-b border-graphite-border bg-graphite-surface scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="max-w-2xl mb-12">
+          <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver mb-3">
+            03 / HOW WE WORK &amp; COST TRANSPARENCY
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-ink-primary">
+            Direct technical build. Clear boundaries.
+          </h2>
+          <p class="mt-3 text-[15px] text-ink-secondary leading-relaxed">
+            NJIRU handles technical development, networking, automation, and support directly. Where legal, accounting, tax, ISP, or hardware specialists are needed, we coordinate them openly and keep third-party costs separate from NJIRU service fees.
+          </p>
+        </div>
+
+        <!-- 5-Step Process Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-graphite-border">
+          <div class="p-6 border-r border-b border-graphite-border bg-graphite-bg">
+            <span class="font-mono text-[11px] text-silver tracking-[0.14em]">01</span>
+            <h3 class="mt-3 text-[15px] font-medium text-ink-primary">Discover</h3>
+            <p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">
+              Review your current setup, goals, and where time or reliability is being lost.
+            </p>
+          </div>
+          <div class="p-6 border-r border-b border-graphite-border bg-graphite-bg">
+            <span class="font-mono text-[11px] text-silver tracking-[0.14em]">02</span>
+            <h3 class="mt-3 text-[15px] font-medium text-ink-primary">Scope</h3>
+            <p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">
+              Map out exact deliverables, tools, and who owns each part (NJIRU vs. third-party partners).
+            </p>
+          </div>
+          <div class="p-6 border-r border-b border-graphite-border bg-graphite-bg">
+            <span class="font-mono text-[11px] text-silver tracking-[0.14em]">03</span>
+            <h3 class="mt-3 text-[15px] font-medium text-ink-primary">Quote</h3>
+            <p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">
+              Share a clear quotation and timeline with NJIRU fees separated from external costs.
+            </p>
+          </div>
+          <div class="p-6 border-r border-b border-graphite-border bg-graphite-bg">
+            <span class="font-mono text-[11px] text-silver tracking-[0.14em]">04</span>
+            <h3 class="mt-3 text-[15px] font-medium text-ink-primary">Build &amp; Test</h3>
+            <p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">
+              Develop, configure networks or integrations, test thoroughly, and launch.
+            </p>
+          </div>
+          <div class="p-6 border-r border-b border-graphite-border bg-graphite-bg sm:col-span-2 lg:col-span-1">
+            <span class="font-mono text-[11px] text-silver tracking-[0.14em]">05</span>
+            <h3 class="mt-3 text-[15px] font-medium text-ink-primary">Handover &amp; Care</h3>
+            <p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">
+              Provide clean handover notes, plus optional ongoing support under NJIRU CARE.
+            </p>
+          </div>
+        </div>
+
+        <!-- Cost & Scope Boundary Box -->
+        <div class="mt-6 p-6 border border-graphite-border bg-graphite-elevated grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-4">
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-silver block">Scope &amp; Cost Boundary</span>
+            <p class="text-[14px] font-medium text-ink-primary mt-1">No hidden pass-through markups.</p>
+          </div>
+          <p class="lg:col-span-8 font-mono text-[12px] text-ink-secondary leading-relaxed">
+            NJIRU delivers agreed technical work directly and coordinates regulated or specialist services (legal, accounting, tax, branding, ISPs, hardware suppliers) through qualified third parties. Government/statutory fees, professional fees, ISP plans, hardware, domains, and hosting renewals are identified separately from NJIRU's service fees.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Contact (#contact) -->
+    <section id="contact" class="border-b border-graphite-border bg-graphite-bg scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- Direct Contact Info -->
+          <div class="lg:col-span-5">
+            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver mb-3">
+              04 / CONTACT
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-ink-primary">
+              Tell us what you're setting up or fixing.
+            </h2>
+            <p class="mt-4 text-[15px] text-ink-secondary leading-relaxed">
+              Pick a starting point and send a pre-filled message straight to WhatsApp or open an email draft.
+            </p>
+
+            <div class="mt-8 pt-6 border-t border-graphite-border space-y-3.5 font-mono text-[13px]">
+              <a id="direct-whatsapp-link" href="https://wa.me/254110156986" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-ink-primary hover:text-silver transition-colors">
+                <i data-lucide="message-square" class="w-4 h-4 text-silver shrink-0"></i>
+                <span>WhatsApp / Phone: 0110 156 986</span>
+              </a>
+              <a href="mailto:nyagakevin822@gmail.com" class="flex items-center gap-3 text-ink-primary hover:text-silver transition-colors">
+                <i data-lucide="mail" class="w-4 h-4 text-silver shrink-0"></i>
+                <span>Email: nyagakevin822@gmail.com</span>
+              </a>
+              <div class="flex items-center gap-3 text-ink-muted">
+                <i data-lucide="map-pin" class="w-4 h-4 shrink-0"></i>
+                <span>Location: Nairobi, Kenya</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Inquiry Form -->
+          <div class="lg:col-span-7 border border-graphite-border bg-graphite-surface p-6 sm:p-8">
+            <form id="inquiry-form" class="space-y-5" onsubmit="return false;">
+              <div>
+                <label for="client-name" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2">
+                  Your Name
+                </label>
+                <input
+                  id="client-name"
+                  name="clientName"
+                  type="text"
+                  placeholder="Enter your name"
+                  class="w-full h-11 px-3.5 bg-graphite-bg border border-graphite-border text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-silver"
+                />
+              </div>
+
+              <div>
+                <span class="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2">
+                  Business Status
+                </span>
+                <div class="grid grid-cols-2 gap-3" role="radiogroup" aria-label="Business Status">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="businessStatus" value="Starting" class="sr-only peer" checked />
+                    <span class="h-11 px-4 border border-graphite-border bg-graphite-bg text-ink-secondary font-mono text-[11px] uppercase tracking-[0.08em] flex items-center justify-center peer-checked:border-silver peer-checked:bg-silver peer-checked:text-graphite-bg peer-checked:font-medium transition-colors text-center">
+                      Starting a Business
+                    </span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="businessStatus" value="Existing" class="sr-only peer" />
+                    <span class="h-11 px-4 border border-graphite-border bg-graphite-bg text-ink-secondary font-mono text-[11px] uppercase tracking-[0.08em] flex items-center justify-center peer-checked:border-silver peer-checked:bg-silver peer-checked:text-graphite-bg peer-checked:font-medium transition-colors text-center">
+                      Existing Business
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label for="inquiry-pathway" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2">
+                  What Do You Need Help With?
+                </label>
+                <select
+                  id="inquiry-pathway"
+                  name="inquiryPathway"
+                  class="w-full h-11 px-3.5 bg-graphite-bg border border-graphite-border text-sm text-ink-primary focus:outline-none focus:border-silver cursor-pointer"
+                >
+                  <option value="Starting a Business">ESTABLISH — New business setup &amp; launch</option>
+                  <option value="CONNECT">CONNECT — Website, M-Pesa &amp; office Wi-Fi / network</option>
+                  <option value="SCALE">SCALE — Custom software, Python automation &amp; cloud</option>
+                  <option value="NJIRU Care">NJIRU Care — Ongoing maintenance &amp; support</option>
+                  <option value="Improving an Existing Business">Existing business upgrade (custom scope)</option>
+                  <option value="Specific Service">Specific single service</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="project-context" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2">
+                  Brief Context (Optional)
+                </label>
+                <textarea
+                  id="project-context"
+                  name="projectContext"
+                  rows="3"
+                  placeholder="Example: Need a website with M-Pesa for our shop, or fixing office Wi-Fi and automating weekly reports..."
+                  class="w-full p-3.5 bg-graphite-bg border border-graphite-border text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-silver resize-none"
+                ></textarea>
+              </div>
+
+              <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                <a
+                  id="whatsapp-action-btn"
+                  href="https://wa.me/254110156986"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 h-12 px-6 bg-silver text-graphite-bg font-mono text-[12px] font-medium uppercase tracking-[0.08em] inline-flex items-center justify-center gap-2 hover:bg-ink-primary transition-colors"
+                >
+                  Continue on WhatsApp
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+                <a
+                  id="email-action-btn"
+                  href="mailto:nyagakevin822@gmail.com"
+                  class="h-12 px-6 border border-graphite-border bg-graphite-bg text-ink-primary font-mono text-[12px] uppercase tracking-[0.08em] inline-flex items-center justify-center gap-2 hover:border-silver transition-colors"
+                >
+                  Email Draft
+                  <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+
+              <p class="font-mono text-[11px] text-ink-muted leading-relaxed">
+                Opens WhatsApp (0110 156 986) or your email client with your details pre-filled.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       VIEW 2: INTERNSHIPS PAGE (careers.html)
+       ============================================================ -->
+  <main id="internships-view" class="hidden flex-1">
+
+    <!-- 1. Hero -->
+    <section id="internships-top" class="border-b border-graphite-border bg-graphite-bg scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+          <div class="lg:col-span-8">
+            <div class="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted mb-6">
+              <span class="w-1.5 h-1.5 bg-silver inline-block shrink-0"></span>
+              <span>INTERNSHIPS / REMOTE · NIGERIA</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[60px] font-medium tracking-[-0.035em] text-ink-primary leading-[1.06]">
+              Learn by doing real work.
+            </h1>
+
+            <p class="mt-6 text-[15px] sm:text-base text-ink-secondary max-w-2xl leading-relaxed">
+              NJIRU is inviting Nigerian students and early-career technical builders to join its remote internship programme. Gain practical exposure to software development, networking and infrastructure through structured tasks and real project contributions.
+            </p>
+
+            <div class="mt-9">
+              <a
+                href="#apply"
+                onclick="scrollToSection('apply'); return false;"
+                class="h-12 px-7 bg-silver text-graphite-bg font-mono text-[12px] font-medium uppercase tracking-[0.08em] inline-flex items-center justify-center gap-2 hover:bg-ink-primary transition-colors"
+              >
+                Apply for an Internship
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-graphite-border pt-6 lg:pt-0 lg:pl-8">
+            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted block mb-2.5">
+              Programme Arrangement
+            </span>
+            <p class="text-[15px] font-medium text-ink-primary leading-snug">
+              Part-time remote internships for Nigerian applicants.
+            </p>
+            <div class="mt-5 pt-4 border-t border-graphite-border space-y-2.5 font-mono text-[11px]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-ink-muted uppercase tracking-[0.08em]">Location</span>
+                <span class="text-silver">Remote — Nigeria</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-graphite-border">
+                <span class="text-ink-muted uppercase tracking-[0.08em]">Commitment</span>
+                <span class="text-silver">15 hours / week</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-graphite-border">
+                <span class="text-ink-muted uppercase tracking-[0.08em]">Monthly Stipend</span>
+                <span class="text-silver">KES 5,000 (~₦53,772)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Internship Opportunities (#opportunities) -->
+    <section id="opportunities" class="border-b border-graphite-border bg-graphite-surface scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="max-w-2xl mb-12">
+          <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver mb-3">
+            01 / INTERNSHIP OPPORTUNITIES
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-ink-primary">
+            Two remote technical roles.
+          </h2>
+          <p class="mt-3 text-[15px] text-ink-secondary leading-relaxed">
+            Both internships are learning-oriented roles designed for students and early-career technical builders in Nigeria, with tasks scoped to build practical skills rather than senior engineering ownership.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 border-t border-l border-graphite-border">
+          <!-- 01 / SOFTWARE DEVELOPMENT INTERN -->
+          <article class="p-7 sm:p-10 border-r border-b border-graphite-border bg-graphite-bg flex flex-col justify-between gap-8">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-silver">01 / SOFTWARE DEVELOPMENT INTERN</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">15 HRS/WK · REMOTE</span>
+              </div>
+
+              <p class="text-[15px] text-ink-primary leading-relaxed">
+                Contribute to the development and improvement of websites, web applications and practical digital tools. Work on implementation, testing, debugging and documentation while gaining exposure to real software development workflows.
+              </p>
+
+              <div class="mt-7 pt-6 border-t border-graphite-border">
+                <h3 class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-3">
+                  Responsibilities
+                </h3>
+                <ul class="space-y-2 font-mono text-[12px] text-ink-secondary">
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Build and maintain responsive websites.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Develop and improve web application features.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Write and maintain clean, understandable code.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Work with APIs and third-party integrations.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Assist with Python scripts and workflow automation.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Test, debug and document implemented features.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Collaborate through Git and GitHub.</span></li>
+                </ul>
+              </div>
+
+              <div class="mt-7 pt-6 border-t border-graphite-border">
+                <h3 class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-3">
+                  What you bring
+                </h3>
+                <ul class="space-y-2 font-mono text-[12px] text-ink-secondary">
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Foundational HTML, CSS and JavaScript knowledge.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Basic Python knowledge is an advantage.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Familiarity with Git and GitHub.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Interest in software development and practical problem-solving.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Ability to communicate progress and work independently.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <a
+                href="#apply"
+                onclick="selectRole('Software Development Intern'); return false;"
+                class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-primary border-b border-silver pb-1 hover:text-silver transition-colors"
+              >
+                Apply for Software Development Intern
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- 02 / NETWORK & CLOUD INFRASTRUCTURE INTERN -->
+          <article class="p-7 sm:p-10 border-r border-b border-graphite-border bg-graphite-elevated flex flex-col justify-between gap-8">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-silver">02 / NETWORK &amp; CLOUD INFRASTRUCTURE INTERN</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">15 HRS/WK · REMOTE</span>
+              </div>
+
+              <p class="text-[15px] text-ink-primary leading-relaxed">
+                Assist with practical networking, Linux infrastructure and cloud-related technical work. Gain exposure to configuring, testing, documenting and troubleshooting infrastructure systems.
+              </p>
+
+              <div class="mt-7 pt-6 border-t border-graphite-border">
+                <h3 class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-3">
+                  Responsibilities
+                </h3>
+                <ul class="space-y-2 font-mono text-[12px] text-ink-secondary">
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Assist with Linux system administration.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Work with networking fundamentals, TCP/IP and network configuration.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Assist with Docker and containerised environments.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Support cloud infrastructure deployment and configuration.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Assist with connectivity troubleshooting and network documentation.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Explore monitoring, infrastructure security and automation.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Work with technical documentation and configuration files.</span></li>
+                </ul>
+              </div>
+
+              <div class="mt-7 pt-6 border-t border-graphite-border">
+                <h3 class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-3">
+                  What you bring
+                </h3>
+                <ul class="space-y-2 font-mono text-[12px] text-ink-secondary">
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Foundational networking knowledge.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Familiarity with Linux environments.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Basic understanding of TCP/IP, routing and network troubleshooting.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Exposure to Docker or cloud platforms is an advantage.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Interest in infrastructure, automation and practical problem-solving.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <a
+                href="#apply"
+                onclick="selectRole('Network & Cloud Infrastructure Intern'); return false;"
+                class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-primary border-b border-silver pb-1 hover:text-silver transition-colors"
+              >
+                Apply for Network &amp; Cloud Infrastructure Intern
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Internship Arrangement (#arrangement) -->
+    <section id="arrangement" class="border-b border-graphite-border bg-graphite-bg scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="max-w-2xl mb-10">
+          <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver mb-3">
+            02 / INTERNSHIP ARRANGEMENT
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-ink-primary">
+            A clear, flexible working arrangement.
+          </h2>
+          <p class="mt-3 text-[15px] text-ink-secondary leading-relaxed">
+            The programme is designed around part-time participation, allowing interns to gain practical experience while balancing their studies and other commitments. Weekly schedules, responsibilities and deliverables will be agreed before commencement.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-graphite-border">
+          <div class="p-6 border-r border-b border-graphite-border bg-graphite-surface">
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted block">REMOTE</span>
+            <p class="mt-2 font-mono text-[15px] font-medium text-ink-primary">Nigeria</p>
+          </div>
+          <div class="p-6 border-r border-b border-graphite-border bg-graphite-surface">
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted block">TIME COMMITMENT</span>
+            <p class="mt-2 font-mono text-[15px] font-medium text-ink-primary">15 hours per week</p>
+          </div>
+          <div class="p-6 border-r border-b border-graphite-border bg-graphite-surface">
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted block">MONTHLY STIPEND</span>
+            <p class="mt-2 font-mono text-[15px] font-medium text-ink-primary">KES 5,000 (~₦53,772)</p>
+            <p class="mt-1.5 font-mono text-[10px] text-ink-muted leading-relaxed">Exact Naira payout depends on the exchange rate at transfer time and any FX/transfer fees.</p>
+          </div>
+          <div class="p-6 border-r border-b border-graphite-border bg-graphite-surface">
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted block">DURATION</span>
+            <p class="mt-2 font-mono text-[15px] font-medium text-ink-primary">To be agreed</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. What NJIRU Commits To (#commitments) -->
+    <section id="commitments" class="border-b border-graphite-border bg-graphite-surface scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="max-w-2xl mb-12">
+          <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver mb-3">
+            03 / WHAT NJIRU COMMITS TO
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-ink-primary">
+            Structured support and clear terms.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-graphite-border">
+          <div class="p-6 sm:p-8 border-r border-b border-graphite-border bg-graphite-bg">
+            <span class="font-mono text-[11px] text-silver tracking-[0.14em]">01 / Guidance</span>
+            <p class="mt-3 text-[14px] text-ink-secondary leading-relaxed">
+              Interns receive a designated point of contact, defined tasks and constructive feedback throughout the programme.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-8 border-r border-b border-graphite-border bg-graphite-bg">
+            <span class="font-mono text-[11px] text-silver tracking-[0.14em]">02 / Clear Terms</span>
+            <p class="mt-3 text-[14px] text-ink-secondary leading-relaxed">
+              Responsibilities, duration, expected availability, stipend arrangements and other conditions are communicated clearly before the internship begins.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-8 border-r border-b border-graphite-border bg-graphite-bg">
+            <span class="font-mono text-[11px] text-silver tracking-[0.14em]">03 / Practical Experience</span>
+            <p class="mt-3 text-[14px] text-ink-secondary leading-relaxed">
+              Interns contribute to appropriately scoped projects and gain exposure to real development and infrastructure workflows.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-8 border-r border-b border-graphite-border bg-graphite-bg">
+            <span class="font-mono text-[11px] text-silver tracking-[0.14em]">04 / Recognition</span>
+            <p class="mt-3 text-[14px] text-ink-secondary leading-relaxed">
+              Successful completion can be accompanied by an internship completion letter or reference accurately reflecting the intern's participation and contributions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Remote Working (#remote) -->
+    <section id="remote" class="border-b border-graphite-border bg-graphite-bg scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5">
+            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver mb-3">
+              04 / REMOTE WORKING
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-ink-primary">
+              Built to work remotely.
+            </h2>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <p class="text-[15px] text-ink-secondary leading-relaxed">
+              NJIRU's internship programme is fully remote. Interns collaborate digitally, receive assigned tasks, communicate progress and contribute to projects through shared development and collaboration tools.
+            </p>
+            <p class="text-[15px] text-ink-secondary leading-relaxed">
+              Applicants should have reliable internet access, a suitable working environment and the ability to communicate consistently.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Application Form (#apply) -->
+    <section id="apply" class="border-b border-graphite-border bg-graphite-surface scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5">
+            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver mb-3">
+              05 / APPLICATION
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-ink-primary">
+              Apply for an Internship.
+            </h2>
+            <p class="mt-4 text-[15px] text-ink-secondary leading-relaxed">
+              Interested in gaining practical technical experience? Tell us about your background, the role you're interested in and what you would like to contribute.
+            </p>
+            <p class="mt-4 font-mono text-[12px] text-ink-muted leading-relaxed">
+              Submitting prepares an email draft addressed to <span class="text-ink-primary">nyagakevin822@gmail.com</span>. Your application is not submitted until you review and send the email yourself.
+            </p>
+            <p class="mt-4 font-mono text-[11px] text-ink-muted leading-relaxed">
+              Applying is free. Your information will be used only to review your application and communicate with you about the opportunity.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 border border-graphite-border bg-graphite-bg p-6 sm:p-8">
+            <form id="internship-form" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="full-name" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2">
+                    Full name
+                  </label>
+                  <input
+                    id="full-name"
+                    name="fullName"
+                    type="text"
+                    required
+                    autocomplete="name"
+                    class="w-full h-11 px-3.5 bg-graphite-surface border border-graphite-border text-sm text-ink-primary focus:outline-none focus:border-silver"
+                  />
+                </div>
+
+                <div>
+                  <label for="email" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2">
+                    Email address
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    class="w-full h-11 px-3.5 bg-graphite-surface border border-graphite-border text-sm text-ink-primary focus:outline-none focus:border-silver"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="city-state" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2">
+                    City and state in Nigeria
+                  </label>
+                  <input
+                    id="city-state"
+                    name="cityState"
+                    type="text"
+                    required
+                    class="w-full h-11 px-3.5 bg-graphite-surface border border-graphite-border text-sm text-ink-primary focus:outline-none focus:border-silver"
+                  />
+                </div>
+
+                <div>
+                  <label for="role" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2">
+                    Preferred internship role
+                  </label>
+                  <select
+                    id="role"
+                    name="role"
+                    class="w-full h-11 px-3.5 bg-graphite-surface border border-graphite-border text-sm text-ink-primary focus:outline-none focus:border-silver cursor-pointer"
+                  >
+                    <option value="Software Development Intern">Software Development Intern</option>
+                    <option value="Network & Cloud Infrastructure Intern">Network &amp; Cloud Infrastructure Intern</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="education" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2">
+                    School, institution or educational background
+                  </label>
+                  <input
+                    id="education"
+                    name="education"
+                    type="text"
+                    required
+                    class="w-full h-11 px-3.5 bg-graphite-surface border border-graphite-border text-sm text-ink-primary focus:outline-none focus:border-silver"
+                  />
+                </div>
+
+                <div>
+                  <label for="level" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2">
+                    Current level of study or experience
+                  </label>
+                  <input
+                    id="level"
+                    name="level"
+                    type="text"
+                    required
+                    class="w-full h-11 px-3.5 bg-graphite-surface border border-graphite-border text-sm text-ink-primary focus:outline-none focus:border-silver"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="skills" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2">
+                  Relevant technical skills
+                </label>
+                <textarea
+                  id="skills"
+                  name="skills"
+                  rows="3"
+                  required
+                  class="w-full p-3.5 bg-graphite-surface border border-graphite-border text-sm text-ink-primary focus:outline-none focus:border-silver resize-none"
+                ></textarea>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="links" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2">
+                    GitHub, portfolio or project links (optional)
+                  </label>
+                  <input
+                    id="links"
+                    name="links"
+                    type="text"
+                    class="w-full h-11 px-3.5 bg-graphite-surface border border-graphite-border text-sm text-ink-primary focus:outline-none focus:border-silver"
+                  />
+                </div>
+
+                <div>
+                  <label for="availability" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2">
+                    Availability and preferred internship duration
+                  </label>
+                  <input
+                    id="availability"
+                    name="availability"
+                    type="text"
+                    required
+                    class="w-full h-11 px-3.5 bg-graphite-surface border border-graphite-border text-sm text-ink-primary focus:outline-none focus:border-silver"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="interest" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2">
+                  Why are you interested in this internship?
+                </label>
+                <textarea
+                  id="interest"
+                  name="interest"
+                  rows="4"
+                  required
+                  class="w-full p-3.5 bg-graphite-surface border border-graphite-border text-sm text-ink-primary focus:outline-none focus:border-silver resize-none"
+                ></textarea>
+              </div>
+
+              <div class="pt-1 flex flex-wrap items-center gap-3">
+                <button
+                  type="submit"
+                  class="h-12 px-7 bg-silver text-graphite-bg font-mono text-[12px] font-medium uppercase tracking-[0.08em] inline-flex items-center justify-center gap-2 hover:bg-ink-primary transition-colors cursor-pointer"
+                >
+                  Prepare My Application
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+
+                <button
+                  id="toggle-preview-btn"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="draft-preview-panel"
+                  class="h-12 px-5 border border-graphite-border bg-graphite-surface text-ink-primary font-mono text-[11px] uppercase tracking-[0.08em] inline-flex items-center justify-center gap-2 hover:border-silver transition-colors cursor-pointer"
+                >
+                  <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                  <span id="toggle-preview-label">Preview Email Draft</span>
+                </button>
+              </div>
+
+              <p id="draft-status" class="font-mono text-[11px] text-ink-muted leading-relaxed">
+                Applying is free. Your information will be used only to review your application and communicate with you about the opportunity.
+              </p>
+
+              <!-- Toggleable Email Draft Preview Panel -->
+              <div
+                id="draft-preview-panel"
+                class="hidden border border-graphite-border bg-graphite-elevated p-5 space-y-3"
+              >
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-graphite-border">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-silver">
+                    Generated Email Draft Preview
+                  </span>
+                  <button
+                    id="copy-draft-btn"
+                    type="button"
+                    class="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-secondary hover:text-ink-primary inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <i data-lucide="copy" class="w-3 h-3"></i>
+                    <span id="copy-draft-label">Copy Draft</span>
+                  </button>
+                </div>
+
+                <div class="font-mono text-[11px] space-y-1.5">
+                  <div>
+                    <span class="text-ink-muted uppercase tracking-[0.08em]">To: </span>
+                    <span class="text-ink-primary">nyagakevin822@gmail.com</span>
+                  </div>
+                  <div>
+                    <span class="text-ink-muted uppercase tracking-[0.08em]">Subject: </span>
+                    <span id="preview-subject" class="text-ink-primary"></span>
+                  </div>
+                </div>
+
+                <pre
+                  id="preview-body"
+                  class="mt-2 p-4 bg-graphite-bg border border-graphite-border font-mono text-[12px] text-ink-secondary whitespace-pre-wrap break-words leading-relaxed max-h-80 overflow-y-auto"
+                ></pre>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       SHARED FOOTER
+       ============================================================ -->
+  <footer class="bg-graphite-bg border-t border-graphite-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-graphite-border">
+        <div>
+          <a href="#intro" onclick="navigateTo('main', 'intro'); return false;" class="inline-flex items-center gap-2.5 select-none focus:outline-none" aria-label="NJIRU Home">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 shrink-0" aria-hidden="true">
+              <path d="M14 52V12L44 48V12" stroke="#F1F2F0" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter" />
+              <path d="M20 52V20L50 56V12" stroke="#F1F2F0" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" />
+              <path d="M14 52H20" stroke="#F1F2F0" stroke-width="3" stroke-linecap="square" />
+              <path d="M44 12H50" stroke="#F1F2F0" stroke-width="3" stroke-linecap="square" />
+              <line x1="17" y1="15" x2="47" y2="51" stroke="#C4C9CB" stroke-width="2.4" stroke-linecap="square" />
+            </svg>
+            <span class="font-semibold tracking-[0.24em] text-[15px] text-ink-primary leading-none">NJIRU.</span>
+          </a>
+          <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mt-2">
+            Business, connected. · Nairobi, Kenya.
+          </p>
+        </div>
+
+        <nav class="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary" aria-label="Footer Navigation">
+          <a href="#solutions" onclick="navigateTo('main', 'solutions'); return false;" class="hover:text-ink-primary transition-colors">What We Do</a>
+          <a href="#scenarios" onclick="navigateTo('main', 'scenarios'); return false;" class="hover:text-ink-primary transition-colors">Use Cases</a>
+          <a href="#delivery" onclick="navigateTo('main', 'delivery'); return false;" class="hover:text-ink-primary transition-colors">How We Deliver</a>
+          <a href="#internships" onclick="navigateTo('internships'); return false;" class="hover:text-ink-primary transition-colors">Internships</a>
+          <a href="#contact" onclick="navigateTo('main', 'contact'); return false;" class="hover:text-ink-primary transition-colors">Contact</a>
+        </nav>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-[11px] text-ink-muted">
+        <p>&copy; 2026 NJIRU. All rights reserved.</p>
+        <p>0110 156 986 · nyagakevin822@gmail.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       APPLICATION SCRIPT
+       ============================================================ -->
+  <script>
+    const WA_BASE = 'https://wa.me/254110156986';
+    const CONTACT_EMAIL = 'nyagakevin822@gmail.com';
+    let currentView = 'main';
+    let toastTimer = null;
+
+    const mainView = document.getElementById('main-site-view');
+    const internshipsView = document.getElementById('internships-view');
+    const headerCta = document.getElementById('header-cta');
+    const mobileHeaderCta = document.getElementById('mobile-header-cta');
+    const navInternships = document.getElementById('nav-internships');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    const toastBanner = document.getElementById('toast-banner');
+    const toastText = document.getElementById('toast-text');
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toastBanner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBanner.classList.add('hidden');
+      }, 3200);
+    }
+
+    function scrollToSection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Seamless view switching between Main Site and Internships
+    window.navigateTo = function (viewName, sectionId) {
+      currentView = viewName;
+
+      if (viewName === 'internships') {
+        mainView.classList.add('hidden');
+        internshipsView.classList.remove('hidden');
+        headerCta.textContent = 'Apply';
+        headerCta.href = '#apply';
+        mobileHeaderCta.innerHTML = 'Apply <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>';
+        navInternships.classList.remove('text-ink-secondary');
+        navInternships.classList.add('text-ink-primary');
+        if (sectionId) {
+          setTimeout(() => scrollToSection(sectionId), 30);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      } else {
+        internshipsView.classList.add('hidden');
+        mainView.classList.remove('hidden');
+        headerCta.textContent = 'Start a Project';
+        headerCta.href = '#contact';
+        mobileHeaderCta.innerHTML = 'Start a Project <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>';
+        navInternships.classList.add('text-ink-secondary');
+        navInternships.classList.remove('text-ink-primary');
+        if (sectionId) {
+          setTimeout(() => scrollToSection(sectionId), 30);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    };
+
+    window.handleHeaderCta = function () {
+      if (currentView === 'internships') {
+        scrollToSection('apply');
+      } else {
+        scrollToSection('contact');
+      }
+    };
+
+    window.closeMobileMenu = function () {
+      mobileNav.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    };
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileNav.classList.contains('hidden');
+      mobileNav.classList.toggle('hidden', !isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    // ============================================================
+    // MAIN SITE INQUIRY FORM LOGIC
+    // ============================================================
+    const clientNameEl = document.getElementById('client-name');
+    const pathwayEl = document.getElementById('inquiry-pathway');
+    const contextEl = document.getElementById('project-context');
+    const whatsappBtn = document.getElementById('whatsapp-action-btn');
+    const directWhatsappLink = document.getElementById('direct-whatsapp-link');
+    const emailBtn = document.getElementById('email-action-btn');
+
+    function getSelectedStatus() {
+      const checked = document.querySelector('input[name="businessStatus"]:checked');
+      return checked ? checked.value : 'Starting';
+    }
+
+    function buildInquiryMessage() {
+      const name = clientNameEl.value.trim();
+      const status = getSelectedStatus();
+      const pathway = pathwayEl.value;
+      const message = contextEl.value.trim();
+
+      const lines = ['Hello NJIRU,'];
+      if (name) {
+        lines.push(`My name is ${name}.`);
+      }
+      lines.push(`Business status: ${status}`);
+      lines.push(`Inquiry pathway: ${pathway}`);
+      if (message) {
+        lines.push(`Message: ${message}`);
+      }
+      lines.push("I'd like to discuss how NJIRU can help.");
+
+      return lines.join('\n');
+    }
+
+    function updateInquiryLinks() {
+      const bodyText = buildInquiryMessage();
+      const pathway = pathwayEl.value;
+      const subject = `NJIRU Inquiry — ${pathway}`;
+
+      whatsappBtn.href = WA_BASE + '?text=' + encodeURIComponent(bodyText);
+      directWhatsappLink.href = WA_BASE;
+      emailBtn.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+    }
+
+    window.presetInquiry = function (pathwayValue, statusValue) {
+      if (pathwayValue) {
+        pathwayEl.value = pathwayValue;
+      }
+      if (statusValue) {
+        const targetRadio = document.querySelector(`input[name="businessStatus"][value="${statusValue}"]`);
+        if (targetRadio) {
+          targetRadio.checked = true;
+        }
+      }
+      updateInquiryLinks();
+      scrollToSection('contact');
+      showToast(`Inquiry preset to ${pathwayValue} (${statusValue})`);
+    };
+
+    clientNameEl.addEventListener('input', updateInquiryLinks);
+    pathwayEl.addEventListener('change', updateInquiryLinks);
+    contextEl.addEventListener('input', updateInquiryLinks);
+    document.querySelectorAll('input[name="businessStatus"]').forEach((radio) => {
+      radio.addEventListener('change', updateInquiryLinks);
+    });
+
+    // ============================================================
+    // INTERNSHIPS APPLICATION FORM & DRAFT PREVIEW LOGIC
+    // ============================================================
+    const roleSelect = document.getElementById('role');
+    const draftStatus = document.getElementById('draft-status');
+    const internForm = document.getElementById('internship-form');
+    const previewPanel = document.getElementById('draft-preview-panel');
+    const togglePreviewBtn = document.getElementById('toggle-preview-btn');
+    const togglePreviewLabel = document.getElementById('toggle-preview-label');
+    const previewSubjectEl = document.getElementById('preview-subject');
+    const previewBodyEl = document.getElementById('preview-body');
+    const copyDraftBtn = document.getElementById('copy-draft-btn');
+    const copyDraftLabel = document.getElementById('copy-draft-label');
+
+    window.selectRole = function (roleName) {
+      if (roleSelect) {
+        roleSelect.value = roleName;
+        updateDraftPreview();
+      }
+      scrollToSection('apply');
+      showToast(`Selected role: ${roleName}`);
+    };
+
+    function buildApplicationDraft() {
+      const fullName = document.getElementById('full-name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const cityState = document.getElementById('city-state').value.trim();
+      const role = roleSelect.value.trim();
+      const education = document.getElementById('education').value.trim();
+      const level = document.getElementById('level').value.trim();
+      const skills = document.getElementById('skills').value.trim();
+      const links = document.getElementById('links').value.trim() || 'None provided';
+      const availability = document.getElementById('availability').value.trim();
+      const interest = document.getElementById('interest').value.trim();
+
+      const subject = `NJIRU Internship Application — ${role}`;
+      const body = [
+        'Hello NJIRU,',
+        '',
+        'I would like to apply for a remote internship opportunity with the following details:',
+        '',
+        `Full name: ${fullName}`,
+        `Email address: ${email}`,
+        `City and state in Nigeria: ${cityState}`,
+        `Preferred internship role: ${role}`,
+        `School, institution or educational background: ${education}`,
+        `Current level of study or experience: ${level}`,
+        `GitHub, portfolio or project links: ${links}`,
+        `Availability and preferred internship duration: ${availability}`,
+        '',
+        'Relevant technical skills:',
+        skills,
+        '',
+        'Why are you interested in this internship?',
+        interest,
+        '',
+        'Note: This draft was prepared via the NJIRU Internships page. Please review and send this email to submit your application.'
+      ].join('\n');
+
+      return { subject, body };
+    }
+
+    function updateDraftPreview() {
+      const { subject, body } = buildApplicationDraft();
+      previewSubjectEl.textContent = subject;
+      previewBodyEl.textContent = body;
+    }
+
+    internForm.addEventListener('input', updateDraftPreview);
+    roleSelect.addEventListener('change', updateDraftPreview);
+
+    togglePreviewBtn.addEventListener('click', () => {
+      updateDraftPreview();
+      const isHidden = previewPanel.classList.contains('hidden');
+      previewPanel.classList.toggle('hidden', !isHidden);
+      togglePreviewBtn.setAttribute('aria-expanded', String(isHidden));
+      togglePreviewLabel.textContent = isHidden ? 'Hide Email Draft' : 'Preview Email Draft';
+    });
+
+    copyDraftBtn.addEventListener('click', () => {
+      const { body } = buildApplicationDraft();
+      const textarea = document.createElement('textarea');
+      textarea.value = body;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'absolute';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        copyDraftLabel.textContent = 'Copied';
+        showToast('Draft copied to clipboard');
+      } catch (err) {
+        copyDraftLabel.textContent = 'Copy Failed';
+      }
+      document.body.removeChild(textarea);
+      setTimeout(() => {
+        copyDraftLabel.textContent = 'Copy Draft';
+      }, 2000);
+    });
+
+    internForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const { subject, body } = buildApplicationDraft();
+      updateDraftPreview();
+
+      if (previewPanel.classList.contains('hidden')) {
+        previewPanel.classList.remove('hidden');
+        togglePreviewBtn.setAttribute('aria-expanded', 'true');
+        togglePreviewLabel.textContent = 'Hide Email Draft';
+      }
+
+      draftStatus.textContent =
+        'Email draft prepared for nyagakevin822@gmail.com. Your application is not submitted until you review and send the message in your email client.';
+
+      showToast('Opening email draft...');
+      window.location.href =
+        `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+
+    // Initialize everything
+    updateInquiryLinks();
+    updateDraftPreview();
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
