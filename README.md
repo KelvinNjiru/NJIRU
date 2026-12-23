@@ -34,7 +34,7 @@ Clients can engage NJIRU for a full launch setup or a single, standalone service
 
 ---
 
-## Remote Internships (`careers.html`)
+## Remote Internships
 
 NJIRU offers part-time, remote technical internships specifically for **Nigerian students and early-career technical builders**.
 
@@ -54,26 +54,36 @@ NJIRU offers part-time, remote technical internships specifically for **Nigerian
 .
 ├── index.html      # Main site: services, use cases, delivery model & WhatsApp/email inquiry builder
 └── careers.html    # Remote internships page (Nigeria): tracks, terms & email draft application form
+```
+
 Both pages are built as lightweight, static HTML files using:
 
-Tailwind CSS (via CDN)
-
-Inter & JetBrains Mono (Google Fonts)
-
-Lucide Icons (via CDN)
+- **Tailwind CSS** (via CDN)
+- **Inter & JetBrains Mono** (Google Fonts)
+- **Lucide Icons** (via CDN)
 
 Zero build step required — deploy directly to Netlify, GitHub Pages, or any static host.
 
-Local Preview
-Open index.html or careers.html directly in your browser, or run a lightweight local server:
+---
+
+## Local Preview
+
+Open `index.html` or `careers.html` directly in your browser, or run a lightweight local server:
+
+```bash
 python3 -m http.server 8000
-Then visit http://localhost:8000.
+```
 
-Contact
-Location: Nairobi, Kenya
+Then visit `http://localhost:8000`.
 
-WhatsApp / Phone: 0110 156 986 (https://wa.me/254110156986)
+---
 
-Email: nyagakevin822@gmail.com
+## Contact
+
+- **Location:** Nairobi, Kenya
+- **WhatsApp / Phone:** `0110 156 986` (`https://wa.me/254110156986`)
+- **Email:** `nyagakevin822@gmail.com`
+
+---
 
 © 2026 NJIRU. All rights reserved.
