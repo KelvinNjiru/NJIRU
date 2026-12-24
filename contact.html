@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — NJIRU</title>
+  <meta name="description" content="Start a project with NJIRU via WhatsApp or email, and read FAQs." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%23151719'/%3E%3Cpath d='M22 92V24L82 96' stroke='%23F1F2F0' stroke-width='6' fill='none'/%3E%3Cpath d='M36 92V44L98 92V24H82V74L36 24' stroke='%23F1F2F0' stroke-width='6' fill='none'/%3E%3Cline x1='29' y1='24' x2='90' y2='96' stroke='%23D49A3A' stroke-width='5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  html { background:#151719; color-scheme:dark; }
+  main, footer { animation: page-in .55s cubic-bezier(.22,1,.36,1) both; transition: opacity .2s ease; }
+  @keyframes page-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+  body.leaving main, body.leaving footer { animation:none; opacity:0; }
+  a, button, summary { transition: color .25s, background-color .25s, border-color .25s; }
+  @media (prefers-reduced-motion: reduce) { main, footer { animation:none; transition:none; } }
+</style>
+</head>
+<body class="bg-graphite-bg text-ink-primary font-sans antialiased flex flex-col min-h-screen selection:bg-silver selection:text-graphite-bg overflow-x-hidden">
+<header class="sticky top-0 z-40 bg-graphite-bg/95 backdrop-blur-sm border-b border-graphite-border">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <a href="index.html" class="inline-flex items-center gap-2.5 select-none shrink-0" aria-label="NJIRU Home">
+      <svg viewBox="0 0 120 120" fill="none" class="w-7 h-7 sm:w-8 sm:h-8 shrink-0" aria-hidden="true">
+        <path d="M22 92V24L82 96" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+        <path d="M36 92V44L98 92V24H82V74L36 24" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+        <path d="M22 92H36" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" />
+        <line x1="29" y1="24" x2="90" y2="96" stroke="#D49A3A" stroke-width="3.2" stroke-linecap="square" />
+      </svg>
+      <span class="font-semibold tracking-[0.26em] text-[15px] text-ink-primary leading-none">NJIRU.</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-6" aria-label="Primary Navigation">
+      <a href="services.html" data-nav-page="services.html" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">Services</a>
+      <a href="deliver.html" data-nav-page="deliver.html" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">How We Deliver</a>
+      <a href="team.html" data-nav-page="team.html" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">Meet the Team</a>
+      <a href="internships.html" data-nav-page="internships.html" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">Internships</a>
+      <a href="contact.html" data-nav-page="contact.html" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="contact.html" class="hidden sm:inline-flex items-center justify-center h-9 px-4 border border-silver bg-silver text-graphite-bg text-[11px] font-mono font-medium uppercase tracking-[0.08em] hover:bg-ink-primary transition-colors">Start a Project</a>
+      <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center w-9 h-9 border border-graphite-border bg-graphite-surface text-ink-primary" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-nav">
+        <i data-lucide="menu" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="hidden lg:hidden border-t border-graphite-border bg-graphite-surface" aria-label="Mobile Navigation">
+    <div class="grid grid-cols-2 sm:grid-cols-3 divide-x divide-y divide-graphite-border">
+      <a href="services.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Services</a>
+      <a href="deliver.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">How We Deliver</a>
+      <a href="team.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Meet the Team</a>
+      <a href="internships.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Internships</a>
+      <a href="contact.html" onclick="closeMobileMenu()" class="col-span-2 sm:col-span-1 py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Contact</a>
+    </div>
+  </nav>
+</header>
+<main id="page-contact" class="page-view flex-1">
+    <section class="border-b border-graphite-border bg-graphite-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5">
+          <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver mb-3">CONTACT</div>
+          <h1 class="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-ink-primary">Tell us what you're setting up or fixing.</h1>
+          <p class="mt-4 text-[15px] text-ink-secondary leading-relaxed">
+            Pick a starting point and send a pre-filled message straight to WhatsApp or open an email draft.
+          </p>
+
+          <div class="mt-8 pt-6 border-t border-graphite-border space-y-3.5 font-mono text-[13px]">
+            <a href="https://wa.me/254110156986" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-ink-primary hover:text-silver transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-circle" aria-hidden="true" class="lucide lucide-message-circle w-4 h-4 text-silver shrink-0"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg>
+              <span>Talk to the team</span>
+            </a>
+            <a href="mailto:nyagakevin822@gmail.com" class="flex items-center gap-3 text-ink-primary hover:text-silver transition-colors" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" aria-hidden="true" class="lucide lucide-mail w-4 h-4 text-silver shrink-0"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+              <span>nyagakevin822@gmail.com</span>
+            </a>
+            <div class="flex items-center gap-3 text-ink-muted">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" aria-hidden="true" class="lucide lucide-map-pin w-4 h-4 shrink-0"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Nairobi, Kenya</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 border border-graphite-border bg-graphite-surface p-6 sm:p-8">
+          <form id="contact-form" class="space-y-5" onsubmit="return false;">
+            <div>
+              <label for="contact-name" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2">Your Name</label>
+              <input id="contact-name" type="text" placeholder="Enter your name" class="w-full h-11 px-3.5 bg-graphite-bg border border-graphite-border text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-silver">
+            </div>
+
+            <div>
+              <span class="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2">Business Status</span>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="businessStatus" value="Starting" class="sr-only peer" checked="">
+                  <span class="h-11 px-4 border border-graphite-border bg-graphite-bg text-ink-secondary font-mono text-[11px] uppercase tracking-[0.08em] flex items-center justify-center peer-checked:border-silver peer-checked:bg-silver peer-checked:text-graphite-bg peer-checked:font-medium transition-colors text-center">Starting a Business</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="businessStatus" value="Existing" class="sr-only peer">
+                  <span class="h-11 px-4 border border-graphite-border bg-graphite-bg text-ink-secondary font-mono text-[11px] uppercase tracking-[0.08em] flex items-center justify-center peer-checked:border-silver peer-checked:bg-silver peer-checked:text-graphite-bg peer-checked:font-medium transition-colors text-center">Existing Business</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label for="contact-pathway" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2">What Do You Need Help With?</label>
+              <select id="contact-pathway" class="w-full h-11 px-3.5 bg-graphite-bg border border-graphite-border text-sm text-ink-primary focus:outline-none focus:border-silver">
+                <option value="Starting a Business">ESTABLISH — New business setup &amp; launch</option>
+                <option value="CONNECT">CONNECT — Web storefronts, M-Pesa Daraja &amp; office Wi-Fi / LAN</option>
+                <option value="SCALE">SCALE — Custom software, Python automation &amp; cloud</option>
+                <option value="NJIRU Care">NJIRU Care — Ongoing maintenance &amp; support</option>
+                <option value="Specific Service">Specific single service</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="contact-context" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-2">Brief Context (Optional)</label>
+              <textarea id="contact-context" rows="3" placeholder="Example: Need a website with M-Pesa Daraja checkout, or fixing office Wi-Fi..." class="w-full p-3.5 bg-graphite-bg border border-graphite-border text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-silver resize-none"></textarea>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row gap-3">
+              <a id="wa-inquiry-btn" href="https://wa.me/254110156986?text=Hello%20NJIRU%2C%0ABusiness%20status%3A%20Starting%0AInquiry%20pathway%3A%20Starting%20a%20Business%0AI'd%20like%20to%20discuss%20how%20NJIRU%20can%20help." target="_blank" rel="noopener noreferrer" class="flex-1 h-12 px-6 bg-silver text-graphite-bg font-mono text-[12px] font-medium uppercase tracking-[0.08em] inline-flex items-center justify-center gap-2 hover:bg-ink-primary transition-colors">
+                Continue on WhatsApp <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right w-4 h-4"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+              </a>
+              <a id="email-inquiry-btn" href="mailto:nyagakevin822@gmail.com?subject=NJIRU%20Inquiry%20%E2%80%94%20Starting%20a%20Business&amp;body=Hello%20NJIRU%2C%0ABusiness%20status%3A%20Starting%0AInquiry%20pathway%3A%20Starting%20a%20Business%0AI'd%20like%20to%20discuss%20how%20NJIRU%20can%20help." class="h-12 px-6 border border-graphite-border bg-graphite-bg text-ink-primary font-mono text-[12px] uppercase tracking-[0.08em] inline-flex items-center justify-center gap-2 hover:border-silver transition-colors" target="_blank" rel="noopener noreferrer">
+                Email Draft <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" aria-hidden="true" class="lucide lucide-mail w-3.5 h-3.5"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Question FAQ Accordion -->
+    <section id="faq" style="scroll-margin-top:4rem" class="bg-graphite-surface">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver mb-2">FREQUENTLY ASKED QUESTIONS</div>
+        <h2 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink-primary mb-8">Practical answers before you reach out.</h2>
+
+        <div class="border-t border-graphite-border divide-y divide-graphite-border">
+          <h3 class="pt-8 pb-3 text-[13px] font-medium text-silver">Services</h3>
+<div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-[15px] font-medium text-ink-primary hover:text-silver transition-colors cursor-pointer" aria-expanded="false">
+              <span>What does NJIRU actually do?</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down faq-chevron w-4 h-4 text-silver shrink-0 transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel hidden pb-5 pr-8 text-[14px] text-ink-secondary leading-relaxed">We build business websites, connect M-Pesa Daraja payments, set up office networks and Wi-Fi, automate tasks with Python and support cloud systems.</div>
+          </div>
+<div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-[15px] font-medium text-ink-primary hover:text-silver transition-colors cursor-pointer" aria-expanded="false">
+              <span>Can I hire you for just one job?</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down faq-chevron w-4 h-4 text-silver shrink-0 transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel hidden pb-5 pr-8 text-[14px] text-ink-secondary leading-relaxed">Yes. You can ask for a single website, M-Pesa integration, network fix or automation script without buying a bundle.</div>
+          </div>
+<div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-[15px] font-medium text-ink-primary hover:text-silver transition-colors cursor-pointer" aria-expanded="false">
+              <span>Do you register businesses and handle tax?</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down faq-chevron w-4 h-4 text-silver shrink-0 transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel hidden pb-5 pr-8 text-[14px] text-ink-secondary leading-relaxed">We coordinate it. Qualified partners do the legal and tax work, and their fees are shown separately from ours.</div>
+          </div>
+<div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-[15px] font-medium text-ink-primary hover:text-silver transition-colors cursor-pointer" aria-expanded="false">
+              <span>Do you work outside Nairobi?</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down faq-chevron w-4 h-4 text-silver shrink-0 transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel hidden pb-5 pr-8 text-[14px] text-ink-secondary leading-relaxed">Websites, software and automation can be done remotely. Ask us about on-site network work in your area.</div>
+          </div>
+<h3 class="pt-8 pb-3 text-[13px] font-medium text-silver">Price and timing</h3>
+<div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-[15px] font-medium text-ink-primary hover:text-silver transition-colors cursor-pointer" aria-expanded="false">
+              <span>How much will it cost?</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down faq-chevron w-4 h-4 text-silver shrink-0 transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel hidden pb-5 pr-8 text-[14px] text-ink-secondary leading-relaxed">It depends on the scope. You get a written quote before work begins, with our fees listed apart from government, partner, internet, hardware, domain and hosting costs.</div>
+          </div>
+<div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-[15px] font-medium text-ink-primary hover:text-silver transition-colors cursor-pointer" aria-expanded="false">
+              <span>How long does it take?</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down faq-chevron w-4 h-4 text-silver shrink-0 transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel hidden pb-5 pr-8 text-[14px] text-ink-secondary leading-relaxed">Typical timeframes: launch setup 1–2 weeks, website or M-Pesa 2–3 weeks, office network 1–3 days, custom software or automation 2–6 weeks. Your quote states the timeline for your job.</div>
+          </div>
+<div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-[15px] font-medium text-ink-primary hover:text-silver transition-colors cursor-pointer" aria-expanded="false">
+              <span>What can cause delays?</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down faq-chevron w-4 h-4 text-silver shrink-0 transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel hidden pb-5 pr-8 text-[14px] text-ink-secondary leading-relaxed">Late content, missing logins, third-party approvals such as M-Pesa go-live, and internet provider installation dates.</div>
+          </div>
+<div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-[15px] font-medium text-ink-primary hover:text-silver transition-colors cursor-pointer" aria-expanded="false">
+              <span>Can I change things after work starts?</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down faq-chevron w-4 h-4 text-silver shrink-0 transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel hidden pb-5 pr-8 text-[14px] text-ink-secondary leading-relaxed">Yes. We write down the change, its cost and its effect on the timeline, and you approve it before we build it.</div>
+          </div>
+<h3 class="pt-8 pb-3 text-[13px] font-medium text-silver">M-Pesa and websites</h3>
+<div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-[15px] font-medium text-ink-primary hover:text-silver transition-colors cursor-pointer" aria-expanded="false">
+              <span>What do I need for M-Pesa checkout?</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down faq-chevron w-4 h-4 text-silver shrink-0 transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel hidden pb-5 pr-8 text-[14px] text-ink-secondary leading-relaxed">A Paybill or Till number and your business documents. Safaricom must approve live API access.</div>
+          </div>
+<div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-[15px] font-medium text-ink-primary hover:text-silver transition-colors cursor-pointer" aria-expanded="false">
+              <span>Will I need to pay for anything every year?</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down faq-chevron w-4 h-4 text-silver shrink-0 transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel hidden pb-5 pr-8 text-[14px] text-ink-secondary leading-relaxed">Domains and hosting renew regularly. These are third-party costs and are listed separately.</div>
+          </div>
+<div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-[15px] font-medium text-ink-primary hover:text-silver transition-colors cursor-pointer" aria-expanded="false">
+              <span>What should I send for a website?</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down faq-chevron w-4 h-4 text-silver shrink-0 transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel hidden pb-5 pr-8 text-[14px] text-ink-secondary leading-relaxed">Your products or services, prices, photos, contact details and a few sites you like. Missing items are fine; we list them when we scope the work.</div>
+          </div>
+<h3 class="pt-8 pb-3 text-[13px] font-medium text-silver">Ownership and support</h3>
+<div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-[15px] font-medium text-ink-primary hover:text-silver transition-colors cursor-pointer" aria-expanded="false">
+              <span>Who owns the finished work?</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down faq-chevron w-4 h-4 text-silver shrink-0 transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel hidden pb-5 pr-8 text-[14px] text-ink-secondary leading-relaxed">You do. At handover you receive your domain, source code, cloud accounts and admin passwords.</div>
+          </div>
+<div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-[15px] font-medium text-ink-primary hover:text-silver transition-colors cursor-pointer" aria-expanded="false">
+              <span>Will I know how to use it?</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down faq-chevron w-4 h-4 text-silver shrink-0 transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel hidden pb-5 pr-8 text-[14px] text-ink-secondary leading-relaxed">You get plain-English handover notes covering what was set up and how it works.</div>
+          </div>
+<div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-[15px] font-medium text-ink-primary hover:text-silver transition-colors cursor-pointer" aria-expanded="false">
+              <span>What happens after launch?</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down faq-chevron w-4 h-4 text-silver shrink-0 transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel hidden pb-5 pr-8 text-[14px] text-ink-secondary leading-relaxed">You can run it yourself, or ask for NJIRU CARE: updates, fixes, renewal coordination, troubleshooting and scheduled backup checks.</div>
+          </div>
+<div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-[15px] font-medium text-ink-primary hover:text-silver transition-colors cursor-pointer" aria-expanded="false">
+              <span>Can you fix something another developer built?</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down faq-chevron w-4 h-4 text-silver shrink-0 transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel hidden pb-5 pr-8 text-[14px] text-ink-secondary leading-relaxed">We start by checking what you still have access to, then tell you whether to repair or rebuild.</div>
+          </div>
+<div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-[15px] font-medium text-ink-primary hover:text-silver transition-colors cursor-pointer" aria-expanded="false">
+              <span>How do I start if I’m not technical?</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down faq-chevron w-4 h-4 text-silver shrink-0 transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel hidden pb-5 pr-8 text-[14px] text-ink-secondary leading-relaxed">Tell us in plain language what you want to launch, fix or speed up, using the form on this page or WhatsApp.</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+<footer class="bg-graphite-bg border-t border-graphite-border">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-graphite-border">
+      <div>
+        <a href="index.html" class="inline-flex items-center gap-2.5 select-none">
+          <svg viewBox="0 0 120 120" fill="none" class="w-6 h-6 shrink-0" aria-hidden="true">
+            <path d="M22 92V24L82 96" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M36 92V44L98 92V24H82V74L36 24" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M22 92H36" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" />
+            <line x1="29" y1="24" x2="90" y2="96" stroke="#D49A3A" stroke-width="3.2" stroke-linecap="square" />
+          </svg>
+          <span class="font-semibold tracking-[0.26em] text-[14px] text-ink-primary leading-none">NJIRU</span>
+        </a>
+        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mt-2">Business, connected. · Nairobi, Kenya.</p>
+      </div>
+      <nav class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary" aria-label="Footer Navigation">
+        <a href="services.html" class="hover:text-ink-primary transition-colors">Services</a>
+        <a href="deliver.html" class="hover:text-ink-primary transition-colors">How We Deliver</a>
+        <a href="team.html" class="hover:text-ink-primary transition-colors">Meet the Team</a>
+        <a href="internships.html" class="hover:text-ink-primary transition-colors">Internships</a>
+        <a href="contact.html" class="hover:text-ink-primary transition-colors">Contact</a>
+        <a href="contact.html#faq" class="hover:text-ink-primary transition-colors">FAQs</a>
+        <a href="https://wa.me/254110156986" target="_blank" rel="noopener noreferrer" aria-label="Chat with the team on WhatsApp" class="inline-flex items-center justify-center w-7 h-7 border border-graphite-border bg-graphite-surface text-silver hover:border-silver hover:text-ink-primary transition-colors"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></a>
+      </nav>
+    </div>
+    <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-[11px] text-ink-muted">
+      <p>&copy; 2026 NJIRU. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/254110156986" target="_blank" rel="noopener noreferrer" aria-label="Chat with the team on WhatsApp" title="Chat with the team on WhatsApp" class="fixed bottom-5 right-5 z-40 w-12 h-12 border border-graphite-border bg-graphite-surface text-ink-primary flex items-center justify-center hover:border-silver hover:bg-graphite-elevated transition-colors"><i data-lucide="message-circle" class="w-5 h-5 text-silver"></i></a>
+<script src="shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — NJIRU</title>
+  <meta name="description" content="ESTABLISH, CONNECT, SCALE, and NJIRU CARE services and deliverable artifacts." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%23151719'/%3E%3Cpath d='M22 92V24L82 96' stroke='%23F1F2F0' stroke-width='6' fill='none'/%3E%3Cpath d='M36 92V44L98 92V24H82V74L36 24' stroke='%23F1F2F0' stroke-width='6' fill='none'/%3E%3Cline x1='29' y1='24' x2='90' y2='96' stroke='%23D49A3A' stroke-width='5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  html { background:#151719; color-scheme:dark; }
+  main, footer { animation: page-in .55s cubic-bezier(.22,1,.36,1) both; transition: opacity .2s ease; }
+  @keyframes page-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+  body.leaving main, body.leaving footer { animation:none; opacity:0; }
+  a, button, summary { transition: color .25s, background-color .25s, border-color .25s; }
+  @media (prefers-reduced-motion: reduce) { main, footer { animation:none; transition:none; } }
+</style>
+</head>
+<body class="bg-graphite-bg text-ink-primary font-sans antialiased flex flex-col min-h-screen selection:bg-silver selection:text-graphite-bg overflow-x-hidden">
+<header class="sticky top-0 z-40 bg-graphite-bg/95 backdrop-blur-sm border-b border-graphite-border">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <a href="index.html" class="inline-flex items-center gap-2.5 select-none shrink-0" aria-label="NJIRU Home">
+      <svg viewBox="0 0 120 120" fill="none" class="w-7 h-7 sm:w-8 sm:h-8 shrink-0" aria-hidden="true">
+        <path d="M22 92V24L82 96" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+        <path d="M36 92V44L98 92V24H82V74L36 24" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+        <path d="M22 92H36" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" />
+        <line x1="29" y1="24" x2="90" y2="96" stroke="#D49A3A" stroke-width="3.2" stroke-linecap="square" />
+      </svg>
+      <span class="font-semibold tracking-[0.26em] text-[15px] text-ink-primary leading-none">NJIRU.</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-6" aria-label="Primary Navigation">
+      <a href="services.html" data-nav-page="services.html" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">Services</a>
+      <a href="deliver.html" data-nav-page="deliver.html" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">How We Deliver</a>
+      <a href="team.html" data-nav-page="team.html" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">Meet the Team</a>
+      <a href="internships.html" data-nav-page="internships.html" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">Internships</a>
+      <a href="contact.html" data-nav-page="contact.html" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="contact.html" class="hidden sm:inline-flex items-center justify-center h-9 px-4 border border-silver bg-silver text-graphite-bg text-[11px] font-mono font-medium uppercase tracking-[0.08em] hover:bg-ink-primary transition-colors">Start a Project</a>
+      <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center w-9 h-9 border border-graphite-border bg-graphite-surface text-ink-primary" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-nav">
+        <i data-lucide="menu" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="hidden lg:hidden border-t border-graphite-border bg-graphite-surface" aria-label="Mobile Navigation">
+    <div class="grid grid-cols-2 sm:grid-cols-3 divide-x divide-y divide-graphite-border">
+      <a href="services.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Services</a>
+      <a href="deliver.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">How We Deliver</a>
+      <a href="team.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Meet the Team</a>
+      <a href="internships.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Internships</a>
+      <a href="contact.html" onclick="closeMobileMenu()" class="col-span-2 sm:col-span-1 py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Contact</a>
+    </div>
+  </nav>
+</header>
+<main id="page-services" class="page-view flex-1">
+    <section class="border-b border-graphite-border bg-graphite-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver mb-3">01 / SERVICES &amp; PATHWAYS</div>
+        <h1 class="text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-ink-primary max-w-3xl">Pick a full setup or just the piece you need.</h1>
+        <p class="mt-4 text-[15px] text-ink-secondary max-w-2xl leading-relaxed">
+          Engage NJIRU for an end-to-end launch or hire us directly for a single website, M-Pesa Daraja integration, office network fix, or automation build.
+        </p>
+      </div>
+    </section>
+
+    <section class="border-b border-graphite-border bg-graphite-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 divide-y divide-graphite-border">
+        <article id="establish" class="py-8 first:pt-0 grid grid-cols-1 lg:grid-cols-12 gap-6 scroll-mt-20">
+          <div class="lg:col-span-5">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-silver">01 — ESTABLISH</span>
+            <h2 class="mt-2 text-2xl font-medium text-ink-primary">Launch foundations</h2>
+            <p class="mt-2 text-[14px] text-ink-secondary leading-relaxed">For new businesses starting from scratch that need registration, email, and initial web presence coordinated cleanly.</p>
+            <p class="mt-3 font-mono text-[11px] text-ink-muted uppercase tracking-[0.08em]">Typical timeframe: 1–2 weeks</p>
+          </div>
+          <div class="lg:col-span-7 flex flex-col justify-between gap-5">
+            <ul class="space-y-2.5 font-mono text-[12px] text-ink-secondary">
+              <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Business &amp; tax registration coordination (via qualified partners)</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Domain name registration &amp; professional business email</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Starter brochure website, WhatsApp Business &amp; Google Business Profile</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Workspace launch checklist</span></li>
+            </ul>
+            <div>
+              <a href="contact.html?path=Starting%20a%20Business" class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-primary border-b border-silver pb-1 hover:text-silver transition-colors">
+                Start with ESTABLISH <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article id="connect" class="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 scroll-mt-20">
+          <div class="lg:col-span-5">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-silver">02 — CONNECT</span>
+            <h2 class="mt-2 text-2xl font-medium text-ink-primary">Web, M-Pesa &amp; LAN</h2>
+            <p class="mt-2 text-[14px] text-ink-secondary leading-relaxed">For active operations needing full web storefronts, reliable M-Pesa checkout and reconciliation, and stable physical connectivity.</p>
+            <p class="mt-3 font-mono text-[11px] text-ink-muted uppercase tracking-[0.08em]">Typical timeframe: Web/M-Pesa 2–3 wks · LAN 1–3 days</p>
+          </div>
+          <div class="lg:col-span-7 flex flex-col justify-between gap-5">
+            <ul class="space-y-2.5 font-mono text-[12px] text-ink-secondary">
+              <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Full business websites, e-commerce storefronts &amp; custom inquiry portals</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>M-Pesa Daraja payment integration &amp; order reconciliation flows</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Office Wi-Fi coverage, LAN cabling/layout &amp; router configuration</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>ISP coordination &amp; network reliability setup</span></li>
+            </ul>
+            <div>
+              <a href="contact.html?path=CONNECT" class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-primary border-b border-silver pb-1 hover:text-silver transition-colors">
+                Start with CONNECT <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article id="scale" class="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 scroll-mt-20">
+          <div class="lg:col-span-5">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-silver">03 — SCALE</span>
+            <h2 class="mt-2 text-2xl font-medium text-ink-primary">Software, automation &amp; cloud</h2>
+            <p class="mt-2 text-[14px] text-ink-secondary leading-relaxed">For growing operations replacing manual bottlenecks with custom web tools, Python automation, APIs, and containerized infra.</p>
+            <p class="mt-3 font-mono text-[11px] text-ink-muted uppercase tracking-[0.08em]">Typical timeframe: 2–6 weeks (scoped)</p>
+          </div>
+          <div class="lg:col-span-7 flex flex-col justify-between gap-5">
+            <ul class="space-y-2.5 font-mono text-[12px] text-ink-secondary">
+              <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Custom web apps, internal tools &amp; live dashboards</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Python scripts for data processing, alerts &amp; task automation</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Third-party API &amp; payment webhook integrations</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Linux servers, Docker, cloud setups, monitoring &amp; security basics</span></li>
+            </ul>
+            <div>
+              <a href="contact.html?path=SCALE" class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-primary border-b border-silver pb-1 hover:text-silver transition-colors">
+                Start with SCALE <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article id="care" class="py-8 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-6 scroll-mt-20">
+          <div class="lg:col-span-5">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-silver">04 — NJIRU CARE</span>
+            <h2 class="mt-2 text-2xl font-medium text-ink-primary">Ongoing maintenance &amp; support</h2>
+            <p class="mt-2 text-[14px] text-ink-secondary leading-relaxed">For teams that don't want systems breaking silently after launch—structured upkeep, troubleshooting, and backup checks.</p>
+            <p class="mt-3 font-mono text-[11px] text-ink-muted uppercase tracking-[0.08em]">Arrangement: Monthly or agreed retainer</p>
+          </div>
+          <div class="lg:col-span-7 flex flex-col justify-between gap-5">
+            <ul class="space-y-2.5 font-mono text-[12px] text-ink-secondary">
+              <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Ongoing maintenance, bug fixes &amp; software updates</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>DNS &amp; hosting renewals coordination</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Router &amp; server fault troubleshooting</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-silver shrink-0">—</span><span>Scheduled backup checks &amp; agreed support windows</span></li>
+            </ul>
+            <div>
+              <a href="contact.html?path=NJIRU%20Care" class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-primary border-b border-silver pb-1 hover:text-silver transition-colors">
+                Start with NJIRU CARE <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="bg-graphite-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver mb-3">TECHNICAL STACK &amp; DELIVERABLE ARTIFACTS</div>
+        <h2 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink-primary mb-8">What actually gets shipped.</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-graphite-border font-mono text-[12px]">
+          <div>
+            <span class="text-silver uppercase tracking-[0.1em] text-[10px] block mb-2">Web &amp; Payments</span>
+            <p class="text-ink-secondary leading-relaxed">HTML / CSS / JS · React · M-Pesa Daraja API · Webhooks</p>
+          </div>
+          <div>
+            <span class="text-silver uppercase tracking-[0.1em] text-[10px] block mb-2">Networks &amp; Infra</span>
+            <p class="text-ink-secondary leading-relaxed">TCP/IP · LAN / Wi-Fi · Routers &amp; Switching · Linux · Docker</p>
+          </div>
+          <div>
+            <span class="text-silver uppercase tracking-[0.1em] text-[10px] block mb-2">Automation &amp; Cloud</span>
+            <p class="text-ink-secondary leading-relaxed">Python · REST APIs · Cloud Deployments · Monitoring &amp; Backups</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-10 text-[13px]">
+          <div>
+            <h3 class="font-medium text-ink-primary mb-2">Web &amp; Payments Artifact</h3>
+            <p class="text-ink-secondary leading-relaxed">Responsive site + M-Pesa Daraja STK Push + automated order webhook + reconciliation sheet/dashboard.</p>
+          </div>
+          <div>
+            <h3 class="font-medium text-ink-primary mb-2">Office Network Artifact</h3>
+            <p class="text-ink-secondary leading-relaxed">VLAN/router config + AP placement map + ISP failover plan + labeled credential handover.</p>
+          </div>
+          <div>
+            <h3 class="font-medium text-ink-primary mb-2">Automation &amp; Infra Artifact</h3>
+            <p class="text-ink-secondary leading-relaxed">Dockerized Python worker + scheduled backups + uptime alerts + GitHub deployment repo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  <section class="border-t border-b border-graphite-border bg-graphite-surface"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+<h2 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink-primary">What to have ready</h2>
+<p class="mt-3 mb-8 text-[14px] text-ink-secondary max-w-2xl leading-relaxed">Bring what you have. Missing items are fine; we list them when we scope the work.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"><div class="border-t border-graphite-border pt-4"><h3 class="text-[15px] font-medium text-ink-primary">Launching a business</h3><p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">Your preferred business names, what you’ll sell, the owners’ details for registration, and any logo you already use.</p></div><div class="border-t border-graphite-border pt-4"><h3 class="text-[15px] font-medium text-ink-primary">Website or online shop</h3><p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">A list of products or services, prices, photos, contact details and two or three sites you like.</p></div><div class="border-t border-graphite-border pt-4"><h3 class="text-[15px] font-medium text-ink-primary">M-Pesa checkout</h3><p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">A Paybill or Till number and your business documents. Safaricom must approve live API access, so allow time for that.</p></div><div class="border-t border-graphite-border pt-4"><h3 class="text-[15px] font-medium text-ink-primary">Office network</h3><p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">Number of staff and devices, a rough floor plan, your internet provider and the places where the signal drops.</p></div><div class="border-t border-graphite-border pt-4"><h3 class="text-[15px] font-medium text-ink-primary">Automation or internal tools</h3><p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">A sample of the spreadsheet or report, with private data removed, and the steps you follow today.</p></div><div class="border-t border-graphite-border pt-4"><h3 class="text-[15px] font-medium text-ink-primary">Ongoing care</h3><p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">A list of your systems and who currently holds each login. Don’t send passwords in your first message.</p></div></div></div></section>
+</main>
+<footer class="bg-graphite-bg border-t border-graphite-border">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-graphite-border">
+      <div>
+        <a href="index.html" class="inline-flex items-center gap-2.5 select-none">
+          <svg viewBox="0 0 120 120" fill="none" class="w-6 h-6 shrink-0" aria-hidden="true">
+            <path d="M22 92V24L82 96" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M36 92V44L98 92V24H82V74L36 24" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M22 92H36" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" />
+            <line x1="29" y1="24" x2="90" y2="96" stroke="#D49A3A" stroke-width="3.2" stroke-linecap="square" />
+          </svg>
+          <span class="font-semibold tracking-[0.26em] text-[14px] text-ink-primary leading-none">NJIRU</span>
+        </a>
+        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mt-2">Business, connected. · Nairobi, Kenya.</p>
+      </div>
+      <nav class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary" aria-label="Footer Navigation">
+        <a href="services.html" class="hover:text-ink-primary transition-colors">Services</a>
+        <a href="deliver.html" class="hover:text-ink-primary transition-colors">How We Deliver</a>
+        <a href="team.html" class="hover:text-ink-primary transition-colors">Meet the Team</a>
+        <a href="internships.html" class="hover:text-ink-primary transition-colors">Internships</a>
+        <a href="contact.html" class="hover:text-ink-primary transition-colors">Contact</a>
+        <a href="contact.html#faq" class="hover:text-ink-primary transition-colors">FAQs</a>
+        <a href="https://wa.me/254110156986" target="_blank" rel="noopener noreferrer" aria-label="Chat with the team on WhatsApp" class="inline-flex items-center justify-center w-7 h-7 border border-graphite-border bg-graphite-surface text-silver hover:border-silver hover:text-ink-primary transition-colors"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></a>
+      </nav>
+    </div>
+    <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-[11px] text-ink-muted">
+      <p>&copy; 2026 NJIRU. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/254110156986" target="_blank" rel="noopener noreferrer" aria-label="Chat with the team on WhatsApp" title="Chat with the team on WhatsApp" class="fixed bottom-5 right-5 z-40 w-12 h-12 border border-graphite-border bg-graphite-surface text-ink-primary flex items-center justify-center hover:border-silver hover:bg-graphite-elevated transition-colors"><i data-lucide="message-circle" class="w-5 h-5 text-silver"></i></a>
+<script src="shared.js"></script>
+</body>
+</html>

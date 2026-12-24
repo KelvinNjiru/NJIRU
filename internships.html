@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internships — NJIRU</title>
+  <meta name="description" content="Part-time remote internships in Nigeria across Software Development and Network & Cloud Infrastructure." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%23151719'/%3E%3Cpath d='M22 92V24L82 96' stroke='%23F1F2F0' stroke-width='6' fill='none'/%3E%3Cpath d='M36 92V44L98 92V24H82V74L36 24' stroke='%23F1F2F0' stroke-width='6' fill='none'/%3E%3Cline x1='29' y1='24' x2='90' y2='96' stroke='%23D49A3A' stroke-width='5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  html { background:#151719; color-scheme:dark; }
+  main, footer { animation: page-in .55s cubic-bezier(.22,1,.36,1) both; transition: opacity .2s ease; }
+  @keyframes page-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+  body.leaving main, body.leaving footer { animation:none; opacity:0; }
+  a, button, summary { transition: color .25s, background-color .25s, border-color .25s; }
+  @media (prefers-reduced-motion: reduce) { main, footer { animation:none; transition:none; } }
+</style>
+</head>
+<body class="bg-graphite-bg text-ink-primary font-sans antialiased flex flex-col min-h-screen selection:bg-silver selection:text-graphite-bg overflow-x-hidden">
+<header class="sticky top-0 z-40 bg-graphite-bg/95 backdrop-blur-sm border-b border-graphite-border">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <a href="index.html" class="inline-flex items-center gap-2.5 select-none shrink-0" aria-label="NJIRU Home">
+      <svg viewBox="0 0 120 120" fill="none" class="w-7 h-7 sm:w-8 sm:h-8 shrink-0" aria-hidden="true">
+        <path d="M22 92V24L82 96" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+        <path d="M36 92V44L98 92V24H82V74L36 24" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+        <path d="M22 92H36" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" />
+        <line x1="29" y1="24" x2="90" y2="96" stroke="#D49A3A" stroke-width="3.2" stroke-linecap="square" />
+      </svg>
+      <span class="font-semibold tracking-[0.26em] text-[15px] text-ink-primary leading-none">NJIRU.</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-6" aria-label="Primary Navigation">
+      <a href="services.html" data-nav-page="services.html" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">Services</a>
+      <a href="deliver.html" data-nav-page="deliver.html" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">How We Deliver</a>
+      <a href="team.html" data-nav-page="team.html" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">Meet the Team</a>
+      <a href="internships.html" data-nav-page="internships.html" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">Internships</a>
+      <a href="contact.html" data-nav-page="contact.html" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="contact.html" class="hidden sm:inline-flex items-center justify-center h-9 px-4 border border-silver bg-silver text-graphite-bg text-[11px] font-mono font-medium uppercase tracking-[0.08em] hover:bg-ink-primary transition-colors">Start a Project</a>
+      <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center w-9 h-9 border border-graphite-border bg-graphite-surface text-ink-primary" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-nav">
+        <i data-lucide="menu" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="hidden lg:hidden border-t border-graphite-border bg-graphite-surface" aria-label="Mobile Navigation">
+    <div class="grid grid-cols-2 sm:grid-cols-3 divide-x divide-y divide-graphite-border">
+      <a href="services.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Services</a>
+      <a href="deliver.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">How We Deliver</a>
+      <a href="team.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Meet the Team</a>
+      <a href="internships.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Internships</a>
+      <a href="contact.html" onclick="closeMobileMenu()" class="col-span-2 sm:col-span-1 py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Contact</a>
+    </div>
+  </nav>
+</header>
+<main id="page-internships" class="page-view flex-1">
+    <section class="relative overflow-hidden border-b border-graphite-border bg-graphite-bg">
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=2400&amp;q=85" alt="" class="w-full h-full object-cover object-right opacity-40 sm:opacity-60">
+        <div class="absolute inset-0 bg-gradient-to-r from-graphite-bg via-graphite-bg/85 to-graphite-bg/20"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-graphite-bg/40 via-transparent to-graphite-bg/80"></div>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div class="lg:col-span-8">
+          <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver mb-3">INTERNSHIPS / REMOTE · NIGERIA</div>
+          <h1 class="text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-ink-primary">Learn by doing real work.</h1>
+          <p class="mt-4 text-[15px] text-ink-secondary max-w-2xl leading-relaxed">
+            A part-time remote internship for students and early-career builders in Nigeria. You’ll work on the kind of problems NJIRU solves for businesses: websites, M-Pesa payments, office networks and automation.
+          </p>
+        </div>
+        <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-graphite-border pt-5 lg:pt-0 lg:pl-8 font-mono text-[11px] space-y-2.5 bg-graphite-bg/75 backdrop-blur-xs p-4">
+          <div class="flex justify-between"><span class="text-ink-muted uppercase">Location</span><span class="text-silver">Remote — Nigeria</span></div>
+          <div class="flex justify-between pt-2 border-t border-graphite-border"><span class="text-ink-muted uppercase">Commitment</span><span class="text-silver">15 hours / week</span></div>
+          <div class="flex justify-between pt-2 border-t border-graphite-border"><span class="text-ink-muted uppercase">Monthly Stipend</span><span class="text-silver">KES 5,000 (~₦53,772)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-graphite-border bg-graphite-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-2 border-t border-l border-graphite-border">
+        <article class="p-7 sm:p-9 border-r border-b border-graphite-border bg-graphite-bg flex flex-col justify-between gap-6">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-silver">01 / SOFTWARE DEVELOPMENT INTERN</span>
+            <p class="mt-3 text-[14px] text-ink-primary leading-relaxed">Contribute to websites and business tools: online storefronts, M-Pesa Daraja checkout in the sandbox, webhooks and Python scripts that automate routine reporting.</p>
+            <ul class="mt-5 pt-4 border-t border-graphite-border space-y-2 font-mono text-[12px] text-ink-secondary">
+              <li>— You can build a responsive page with HTML, CSS and JavaScript</li>
+              <li>— You know basic Python and can commit and push with Git</li>
+              <li>— You’ve built at least one project you can show and explain</li>
+            </ul>
+<p class="mt-4 text-[13px] text-ink-secondary leading-relaxed">Typical work: a tested web feature, a payment callback handler or an automation script, each with a README.</p>
+          </div>
+          <a href="#apply-form-card" onclick="selectInternshipRole('Software Development Intern'); return false;" class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-primary border-b border-silver pb-1 self-start hover:text-silver transition-colors">
+            Apply for Software Development Intern <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </a>
+        </article>
+
+        <article class="p-7 sm:p-9 border-r border-b border-graphite-border bg-graphite-elevated flex flex-col justify-between gap-6">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-silver">02 / NETWORK &amp; CLOUD INFRASTRUCTURE INTERN</span>
+            <p class="mt-3 text-[14px] text-ink-primary leading-relaxed">Help design and support the systems behind those tools: office Wi-Fi and LAN plans, Linux servers, Docker, backups and monitoring.</p>
+            <ul class="mt-5 pt-4 border-t border-graphite-border space-y-2 font-mono text-[12px] text-ink-secondary">
+              <li>— You understand IP addresses, subnets, DNS and DHCP</li>
+              <li>— You’re comfortable using a Linux command line</li>
+              <li>— You’ve set up a lab, home network or server you can describe</li>
+            </ul>
+<p class="mt-4 text-[13px] text-ink-secondary leading-relaxed">Typical work: a network diagram, a container setup or a backup check, documented so someone else can repeat it.</p>
+          </div>
+          <a href="#apply-form-card" onclick="selectInternshipRole('Network &amp; Cloud Infrastructure Intern'); return false;" class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-primary border-b border-silver pb-1 self-start hover:text-silver transition-colors">
+            Apply for Network &amp; Cloud Infrastructure Intern <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- What You Will Learn & Ship -->
+    <section class="border-b border-graphite-border bg-graphite-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="max-w-2xl mb-8">
+          <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver mb-2">WHAT YOU WILL LEARN &amp; SHIP</div>
+          <h2 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink-primary">The habits we expect from every contributor.</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-graphite-border">
+          <div class="p-6 border-r border-b border-graphite-border bg-graphite-surface">
+            <span class="font-mono text-[11px] text-silver tracking-[0.12em]">01 / Git &amp; PRs</span>
+            <p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">Send changes as GitHub pull requests, get review comments and fix them before anything is merged.</p>
+          </div>
+          <div class="p-6 border-r border-b border-graphite-border bg-graphite-surface">
+            <span class="font-mono text-[11px] text-silver tracking-[0.12em]">02 / Dockerized Dev</span>
+            <p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">Use Linux and Docker so your work runs the same way on someone else’s machine.</p>
+          </div>
+          <div class="p-6 border-r border-b border-graphite-border bg-graphite-surface">
+            <span class="font-mono text-[11px] text-silver tracking-[0.12em]">03 / API &amp; Net Docs</span>
+            <p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">Write the READMEs, diagrams and handover notes a business owner or teammate can follow.</p>
+          </div>
+          <div class="p-6 border-r border-b border-graphite-border bg-graphite-surface">
+            <span class="font-mono text-[11px] text-silver tracking-[0.12em]">04 / Async Workflows</span>
+            <p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">Give written updates, track tasks as issues and say early when you’re stuck.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-graphite-border bg-graphite-surface"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16"><h2 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink-primary mb-8">What every applicant needs</h2><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"><div class="border-t border-graphite-border pt-4"><h3 class="text-[15px] font-medium text-ink-primary">Your own setup</h3><p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">A laptop and an internet connection reliable enough for online work and calls.</p></div><div class="border-t border-graphite-border pt-4"><h3 class="text-[15px] font-medium text-ink-primary">15 hours a week</h3><p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">Time you can commit alongside school or other work.</p></div><div class="border-t border-graphite-border pt-4"><h3 class="text-[15px] font-medium text-ink-primary">Written English</h3><p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">Clear updates and documentation, because the team works asynchronously.</p></div><div class="border-t border-graphite-border pt-4"><h3 class="text-[15px] font-medium text-ink-primary">Care with client information</h3><p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">Keep passwords, data and project details private.</p></div></div></div></section>
+<section class="border-b border-graphite-border bg-graphite-surface"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16"><h2 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink-primary mb-8">How selection works</h2><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"><div class="border-t border-graphite-border pt-4"><h3 class="text-[15px] font-medium text-ink-primary">Apply</h3><p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">Send the form below with links to anything you’ve built.</p></div><div class="border-t border-graphite-border pt-4"><h3 class="text-[15px] font-medium text-ink-primary">Review</h3><p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">We check your basics, your projects and your availability.</p></div><div class="border-t border-graphite-border pt-4"><h3 class="text-[15px] font-medium text-ink-primary">Short task</h3><p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">Shortlisted applicants complete a small practical exercise.</p></div><div class="border-t border-graphite-border pt-4"><h3 class="text-[15px] font-medium text-ink-primary">Conversation</h3><p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">We discuss your task, the role and the start date.</p></div></div></div></section>
+<section id="apply-form-card" class="bg-graphite-surface scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4">
+          <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver mb-2">APPLICATION</div>
+          <h2 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink-primary">Apply for an Internship.</h2>
+          <p class="mt-3 text-[14px] text-ink-secondary leading-relaxed">
+            Submitting prepares an email draft addressed to <span class="text-ink-primary font-mono text-[12px]">nyagakevin822@gmail.com</span>. Applying is free.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 border border-graphite-border bg-graphite-bg p-6 sm:p-8">
+          <form id="internship-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input id="intern-name" type="text" required="" placeholder="Full name" class="w-full h-11 px-3.5 bg-graphite-surface border border-graphite-border text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-silver">
+              <input id="intern-email" type="email" required="" placeholder="Email address" class="w-full h-11 px-3.5 bg-graphite-surface border border-graphite-border text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-silver">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input id="intern-location" type="text" required="" placeholder="City and state in Nigeria" class="w-full h-11 px-3.5 bg-graphite-surface border border-graphite-border text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-silver">
+              <select id="intern-role" class="w-full h-11 px-3.5 bg-graphite-surface border border-graphite-border text-sm text-ink-primary focus:outline-none focus:border-silver">
+                <option value="Software Development Intern">Software Development Intern</option>
+                <option value="Network &amp; Cloud Infrastructure Intern">Network &amp; Cloud Infrastructure Intern</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input id="intern-education" type="text" required="" placeholder="School or educational background" class="w-full h-11 px-3.5 bg-graphite-surface border border-graphite-border text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-silver">
+              <input id="intern-availability" type="text" required="" placeholder="Availability &amp; preferred duration" class="w-full h-11 px-3.5 bg-graphite-surface border border-graphite-border text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-silver">
+            </div>
+            <input id="intern-links" type="text" placeholder="GitHub, portfolio, or project links (optional)" class="w-full h-11 px-3.5 bg-graphite-surface border border-graphite-border text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-silver">
+            <textarea id="intern-skills" rows="3" required="" placeholder="Relevant technical skills" class="w-full p-3.5 bg-graphite-surface border border-graphite-border text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-silver resize-none"></textarea>
+            <textarea id="intern-interest" rows="3" required="" placeholder="Why are you interested in this internship?" class="w-full p-3.5 bg-graphite-surface border border-graphite-border text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-silver resize-none"></textarea>
+
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button type="submit" class="h-11 px-6 bg-silver text-graphite-bg font-mono text-[11px] font-medium uppercase tracking-[0.08em] inline-flex items-center gap-2 hover:bg-ink-primary transition-colors cursor-pointer">
+                Prepare Email Application <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right w-3.5 h-3.5"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+              </button>
+              <button id="toggle-draft-btn" type="button" class="h-11 px-5 border border-graphite-border text-ink-primary font-mono text-[11px] uppercase tracking-[0.08em] hover:border-silver transition-colors cursor-pointer">
+                Preview Draft
+              </button>
+            </div>
+
+            <p id="intern-confirmation" class="font-mono text-[11px] text-ink-muted leading-relaxed">
+              Your draft is generated locally and opens in your email client when submitted.
+            </p>
+
+            <div id="draft-preview-box" class="hidden border border-graphite-border bg-graphite-bg p-4 font-mono text-[12px]">
+              <div class="text-ink-muted mb-2">Subject: <span id="draft-subject-out" class="text-ink-primary">NJIRU Internship Application — Software Development Intern</span></div>
+              <pre id="draft-body-out" class="text-ink-secondary whitespace-pre-wrap break-words leading-relaxed max-h-64 overflow-y-auto">Hello NJIRU,
+
+I would like to apply for a remote internship opportunity with the following details:
+
+Full name: 
+Email address: 
+City and state in Nigeria: 
+Preferred internship role: Software Development Intern
+School or educational background: 
+Availability &amp; preferred duration: 
+GitHub, portfolio, or project links: None provided
+
+Relevant technical skills:
+
+
+Why are you interested in this internship?
+
+
+Note: Please review and send this email to submit your application.</pre>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+<footer class="bg-graphite-bg border-t border-graphite-border">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-graphite-border">
+      <div>
+        <a href="index.html" class="inline-flex items-center gap-2.5 select-none">
+          <svg viewBox="0 0 120 120" fill="none" class="w-6 h-6 shrink-0" aria-hidden="true">
+            <path d="M22 92V24L82 96" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M36 92V44L98 92V24H82V74L36 24" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M22 92H36" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" />
+            <line x1="29" y1="24" x2="90" y2="96" stroke="#D49A3A" stroke-width="3.2" stroke-linecap="square" />
+          </svg>
+          <span class="font-semibold tracking-[0.26em] text-[14px] text-ink-primary leading-none">NJIRU</span>
+        </a>
+        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mt-2">Business, connected. · Nairobi, Kenya.</p>
+      </div>
+      <nav class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary" aria-label="Footer Navigation">
+        <a href="services.html" class="hover:text-ink-primary transition-colors">Services</a>
+        <a href="deliver.html" class="hover:text-ink-primary transition-colors">How We Deliver</a>
+        <a href="team.html" class="hover:text-ink-primary transition-colors">Meet the Team</a>
+        <a href="internships.html" class="hover:text-ink-primary transition-colors">Internships</a>
+        <a href="contact.html" class="hover:text-ink-primary transition-colors">Contact</a>
+        <a href="contact.html#faq" class="hover:text-ink-primary transition-colors">FAQs</a>
+        <a href="https://wa.me/254110156986" target="_blank" rel="noopener noreferrer" aria-label="Chat with the team on WhatsApp" class="inline-flex items-center justify-center w-7 h-7 border border-graphite-border bg-graphite-surface text-silver hover:border-silver hover:text-ink-primary transition-colors"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></a>
+      </nav>
+    </div>
+    <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-[11px] text-ink-muted">
+      <p>&copy; 2026 NJIRU. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/254110156986" target="_blank" rel="noopener noreferrer" aria-label="Chat with the team on WhatsApp" title="Chat with the team on WhatsApp" class="fixed bottom-5 right-5 z-40 w-12 h-12 border border-graphite-border bg-graphite-surface text-ink-primary flex items-center justify-center hover:border-silver hover:bg-graphite-elevated transition-colors"><i data-lucide="message-circle" class="w-5 h-5 text-silver"></i></a>
+<script src="shared.js"></script>
+</body>
+</html>

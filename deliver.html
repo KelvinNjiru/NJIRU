@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How We Deliver — NJIRU</title>
+  <meta name="description" content="Process, engineering principles, and scope & cost transparency." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%23151719'/%3E%3Cpath d='M22 92V24L82 96' stroke='%23F1F2F0' stroke-width='6' fill='none'/%3E%3Cpath d='M36 92V44L98 92V24H82V74L36 24' stroke='%23F1F2F0' stroke-width='6' fill='none'/%3E%3Cline x1='29' y1='24' x2='90' y2='96' stroke='%23D49A3A' stroke-width='5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  html { background:#151719; color-scheme:dark; }
+  main, footer { animation: page-in .55s cubic-bezier(.22,1,.36,1) both; transition: opacity .2s ease; }
+  @keyframes page-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+  body.leaving main, body.leaving footer { animation:none; opacity:0; }
+  a, button, summary { transition: color .25s, background-color .25s, border-color .25s; }
+  @media (prefers-reduced-motion: reduce) { main, footer { animation:none; transition:none; } }
+</style>
+</head>
+<body class="bg-graphite-bg text-ink-primary font-sans antialiased flex flex-col min-h-screen selection:bg-silver selection:text-graphite-bg overflow-x-hidden">
+<header class="sticky top-0 z-40 bg-graphite-bg/95 backdrop-blur-sm border-b border-graphite-border">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <a href="index.html" class="inline-flex items-center gap-2.5 select-none shrink-0" aria-label="NJIRU Home">
+      <svg viewBox="0 0 120 120" fill="none" class="w-7 h-7 sm:w-8 sm:h-8 shrink-0" aria-hidden="true">
+        <path d="M22 92V24L82 96" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+        <path d="M36 92V44L98 92V24H82V74L36 24" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+        <path d="M22 92H36" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" />
+        <line x1="29" y1="24" x2="90" y2="96" stroke="#D49A3A" stroke-width="3.2" stroke-linecap="square" />
+      </svg>
+      <span class="font-semibold tracking-[0.26em] text-[15px] text-ink-primary leading-none">NJIRU.</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-6" aria-label="Primary Navigation">
+      <a href="services.html" data-nav-page="services.html" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">Services</a>
+      <a href="deliver.html" data-nav-page="deliver.html" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">How We Deliver</a>
+      <a href="team.html" data-nav-page="team.html" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">Meet the Team</a>
+      <a href="internships.html" data-nav-page="internships.html" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">Internships</a>
+      <a href="contact.html" data-nav-page="contact.html" class="text-[12px] font-mono uppercase tracking-[0.06em] text-ink-secondary hover:text-ink-primary transition-colors">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="contact.html" class="hidden sm:inline-flex items-center justify-center h-9 px-4 border border-silver bg-silver text-graphite-bg text-[11px] font-mono font-medium uppercase tracking-[0.08em] hover:bg-ink-primary transition-colors">Start a Project</a>
+      <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center w-9 h-9 border border-graphite-border bg-graphite-surface text-ink-primary" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-nav">
+        <i data-lucide="menu" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="hidden lg:hidden border-t border-graphite-border bg-graphite-surface" aria-label="Mobile Navigation">
+    <div class="grid grid-cols-2 sm:grid-cols-3 divide-x divide-y divide-graphite-border">
+      <a href="services.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Services</a>
+      <a href="deliver.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">How We Deliver</a>
+      <a href="team.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Meet the Team</a>
+      <a href="internships.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Internships</a>
+      <a href="contact.html" onclick="closeMobileMenu()" class="col-span-2 sm:col-span-1 py-3.5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Contact</a>
+    </div>
+  </nav>
+</header>
+<main id="page-deliver" class="page-view flex-1">
+    <section class="border-b border-graphite-border bg-graphite-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver mb-3">HOW WE WORK &amp; COST TRANSPARENCY</div>
+        <h1 class="text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-ink-primary max-w-3xl">Direct technical build. Clear boundaries.</h1>
+        <p class="mt-4 text-[15px] text-ink-secondary max-w-2xl leading-relaxed">
+          NJIRU handles technical development, networking, automation, and support directly. Where legal, accounting, tax, ISP, or hardware specialists are needed, we coordinate them openly and separate third-party costs from NJIRU service fees.
+        </p>
+      </div>
+    </section>
+
+    <section class="border-b border-graphite-border bg-graphite-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 pb-10 border-b border-graphite-border">
+          <div>
+            <span class="font-mono text-[11px] text-silver tracking-[0.14em]">01</span>
+            <h2 class="mt-2 text-[15px] font-medium text-ink-primary">Discover</h2>
+            <p class="mt-1.5 text-[13px] text-ink-secondary leading-relaxed">Review your current setup, goals, and bottlenecks.</p>
+          </div>
+          <div>
+            <span class="font-mono text-[11px] text-silver tracking-[0.14em]">02</span>
+            <h2 class="mt-2 text-[15px] font-medium text-ink-primary">Scope</h2>
+            <p class="mt-1.5 text-[13px] text-ink-secondary leading-relaxed">Map deliverables, tools, and NJIRU vs. partner ownership.</p>
+          </div>
+          <div>
+            <span class="font-mono text-[11px] text-silver tracking-[0.14em]">03</span>
+            <h2 class="mt-2 text-[15px] font-medium text-ink-primary">Quote</h2>
+            <p class="mt-1.5 text-[13px] text-ink-secondary leading-relaxed">Separate NJIRU fees cleanly from external statutory/vendor costs.</p>
+          </div>
+          <div>
+            <span class="font-mono text-[11px] text-silver tracking-[0.14em]">04</span>
+            <h2 class="mt-2 text-[15px] font-medium text-ink-primary">Build &amp; Test</h2>
+            <p class="mt-1.5 text-[13px] text-ink-secondary leading-relaxed">Develop, configure networks or APIs, test thoroughly, and launch.</p>
+          </div>
+          <div>
+            <span class="font-mono text-[11px] text-silver tracking-[0.14em]">05</span>
+            <h2 class="mt-2 text-[15px] font-medium text-ink-primary">Handover &amp; Care</h2>
+            <p class="mt-1.5 text-[13px] text-ink-secondary leading-relaxed">Deliver clean docs, credentials, and optional NJIRU CARE.</p>
+          </div>
+        </div>
+
+        <div class="pt-10">
+          <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver mb-6">ENGINEERING PRINCIPLES</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div>
+              <span class="font-mono text-[11px] text-ink-muted">01 / No Lock-In</span>
+              <p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">Clients always own their domain, source code, cloud accounts, and admin passwords.</p>
+            </div>
+            <div>
+              <span class="font-mono text-[11px] text-ink-muted">02 / Scoped Before Built</span>
+              <p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">Every engagement defines deliverables, external fees, and timelines in writing before work starts.</p>
+            </div>
+            <div>
+              <span class="font-mono text-[11px] text-ink-muted">03 / Document Everything</span>
+              <p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">Clean code, labeled configs, and plain-English handover docs so systems never depend on memory.</p>
+            </div>
+            <div>
+              <span class="font-mono text-[11px] text-ink-muted">04 / Build for Local Reality</span>
+              <p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">M-Pesa-first payment flows, lightweight sites for mobile networks, and resilient office Wi-Fi/LAN.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-graphite-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5">
+          <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-silver mb-3">SCOPE &amp; COST BOUNDARY</div>
+          <h2 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink-primary">No hidden pass-through markups.</h2>
+        </div>
+        <div class="lg:col-span-7 border-t lg:border-t-0 lg:border-l border-graphite-border pt-6 lg:pt-0 lg:pl-10">
+          <p class="text-[14px] text-ink-secondary leading-relaxed">
+            NJIRU delivers agreed technical work directly and coordinates regulated or specialist services (legal, accounting, tax, branding, ISPs, hardware suppliers) through qualified third parties. Government/statutory fees, professional fees, ISP plans, hardware, domains, and hosting renewals are identified separately from NJIRU's service fees.
+          </p>
+        </div>
+      </div>
+    </section>
+  <section class="border-t border-b border-graphite-border bg-graphite-bg"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+<h2 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink-primary">What you do, and what you get</h2>
+<p class="mt-3 mb-8 text-[14px] text-ink-secondary max-w-2xl leading-relaxed">Each stage ends with something you can check.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"><div class="border-t border-graphite-border pt-4"><h3 class="text-[15px] font-medium text-ink-primary">Discovery</h3><p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">You describe the problem and show us the current setup. You get a short summary of what we understood.</p></div><div class="border-t border-graphite-border pt-4"><h3 class="text-[15px] font-medium text-ink-primary">Scope and quote</h3><p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">You confirm priorities. You get written deliverables, a timeline, and our fees listed apart from third-party costs.</p></div><div class="border-t border-graphite-border pt-4"><h3 class="text-[15px] font-medium text-ink-primary">Build and test</h3><p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">You supply content and access, and try the work before launch. You get a working version to comment on.</p></div><div class="border-t border-graphite-border pt-4"><h3 class="text-[15px] font-medium text-ink-primary">Handover</h3><p class="mt-2 text-[13px] text-ink-secondary leading-relaxed">You receive the code, logins and plain-English notes. Change the passwords and store them somewhere safe.</p></div></div></div></section>
+<section class="border-t border-b border-graphite-border bg-graphite-surface"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+<h2 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink-primary">Questions before you commit</h2>
+<p class="mt-3 mb-8 text-[14px] text-ink-secondary max-w-2xl leading-relaxed">Straight answers to common worries.</p>
+<div class="max-w-3xl"><details class="border-t border-graphite-border py-4"><summary class="cursor-pointer text-[14px] text-ink-primary">What can delay a project?</summary><p class="mt-3 text-[13px] text-ink-secondary leading-relaxed">Late content, missing logins, third-party approvals such as M-Pesa go-live, and internet provider installation dates.</p></details><details class="border-t border-graphite-border py-4"><summary class="cursor-pointer text-[14px] text-ink-primary">What if I want something extra halfway through?</summary><p class="mt-3 text-[13px] text-ink-secondary leading-relaxed">We write down the change, its cost and its effect on the timeline, and you approve it before we build it.</p></details><details class="border-t border-graphite-border py-4"><summary class="cursor-pointer text-[14px] text-ink-primary">Do you work outside Nairobi?</summary><p class="mt-3 text-[13px] text-ink-secondary leading-relaxed">Websites, software and automation can be done remotely. Ask us about on-site network work in your area.</p></details><details class="border-t border-graphite-border py-4"><summary class="cursor-pointer text-[14px] text-ink-primary">What happens after launch?</summary><p class="mt-3 text-[13px] text-ink-secondary leading-relaxed">You own the system. You can run it yourself or ask for NJIRU CARE for updates, fixes and backup checks.</p></details></div></div></section>
+</main>
+<footer class="bg-graphite-bg border-t border-graphite-border">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-graphite-border">
+      <div>
+        <a href="index.html" class="inline-flex items-center gap-2.5 select-none">
+          <svg viewBox="0 0 120 120" fill="none" class="w-6 h-6 shrink-0" aria-hidden="true">
+            <path d="M22 92V24L82 96" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M36 92V44L98 92V24H82V74L36 24" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M22 92H36" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" />
+            <line x1="29" y1="24" x2="90" y2="96" stroke="#D49A3A" stroke-width="3.2" stroke-linecap="square" />
+          </svg>
+          <span class="font-semibold tracking-[0.26em] text-[14px] text-ink-primary leading-none">NJIRU</span>
+        </a>
+        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mt-2">Business, connected. · Nairobi, Kenya.</p>
+      </div>
+      <nav class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-secondary" aria-label="Footer Navigation">
+        <a href="services.html" class="hover:text-ink-primary transition-colors">Services</a>
+        <a href="deliver.html" class="hover:text-ink-primary transition-colors">How We Deliver</a>
+        <a href="team.html" class="hover:text-ink-primary transition-colors">Meet the Team</a>
+        <a href="internships.html" class="hover:text-ink-primary transition-colors">Internships</a>
+        <a href="contact.html" class="hover:text-ink-primary transition-colors">Contact</a>
+        <a href="contact.html#faq" class="hover:text-ink-primary transition-colors">FAQs</a>
+        <a href="https://wa.me/254110156986" target="_blank" rel="noopener noreferrer" aria-label="Chat with the team on WhatsApp" class="inline-flex items-center justify-center w-7 h-7 border border-graphite-border bg-graphite-surface text-silver hover:border-silver hover:text-ink-primary transition-colors"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></a>
+      </nav>
+    </div>
+    <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-[11px] text-ink-muted">
+      <p>&copy; 2026 NJIRU. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/254110156986" target="_blank" rel="noopener noreferrer" aria-label="Chat with the team on WhatsApp" title="Chat with the team on WhatsApp" class="fixed bottom-5 right-5 z-40 w-12 h-12 border border-graphite-border bg-graphite-surface text-ink-primary flex items-center justify-center hover:border-silver hover:bg-graphite-elevated transition-colors"><i data-lucide="message-circle" class="w-5 h-5 text-silver"></i></a>
+<script src="shared.js"></script>
+</body>
+</html>
