@@ -47,14 +47,14 @@ Government and statutory fees, partner fees, internet plans, hardware, domains a
 
 ## Internships
 
-A part-time remote programme for students and early-career builders in Nigeria: 15 hours a week, with a monthly stipend of KES 5,000. Applying is free.
+**Opening soon**, once there are client projects for interns. A planned part-time remote programme for students and early-career builders in Nigeria: 15 hours a week, with a planned monthly stipend of KES 5,000. Registering interest is free.
 
 | Track | Work |
 | --- | --- |
 | Software Development | Websites, M-Pesa sandbox integrations, webhooks, Python automation |
 | Network and Cloud Infrastructure | Wi-Fi and LAN plans, Linux, Docker, backups, monitoring |
 
-Apply through the Internships page.
+Register your interest on the Internships page.
 
 ## Founder
 
@@ -70,7 +70,7 @@ The NJIRU website, built with HTML, JavaScript and Tailwind CSS.
 | `services.html` | Services |
 | `deliver.html` | How we deliver |
 | `team.html` | Founder message and partners |
-| `internships.html` | Internship programme and application |
+| `internships.html` | Internship programme and interest form |
 | `contact.html` | Contact form and FAQs |
 | `shared.js` | Menu, forms, FAQs and animations |
 | `styles.css` | Compiled Tailwind styles |
