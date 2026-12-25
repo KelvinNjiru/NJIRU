@@ -26,6 +26,10 @@ SMEs, retail and e-commerce, clinics and offices, schools and early-stage ventur
 
 You can also hire us for a single job.
 
+## Office networks
+
+For slow or dropping Wi-Fi, we check the internet line, coverage, equipment, cabling and security before recommending changes. You receive findings in plain English, a network diagram, a priced plan and a handover record.
+
 ## How we work
 
 1. **Discover:** review your setup, goals and bottlenecks.
@@ -47,7 +51,7 @@ Government and statutory fees, partner fees, internet plans, hardware, domains a
 
 ## Internships
 
-**Opening soon**, once there are client projects for interns. A planned part-time remote programme for students and early-career builders in Nigeria: 15 hours a week, with a planned monthly stipend of KES 5,000. Registering interest is free.
+**Opening soon**, once there are client projects for interns. A planned part-time remote programme for students and early-career builders in Nigeria: 15 hours a week. Registering interest is free.
 
 | Track | Work |
 | --- | --- |
@@ -55,10 +59,6 @@ Government and statutory fees, partner fees, internet plans, hardware, domains a
 | Network and Cloud Infrastructure | Wi-Fi and LAN plans, Linux, Docker, backups, monitoring |
 
 Register your interest on the Internships page.
-
-## Founder
-
-**Kelvin Njiru**, Founder and Technical Lead, Nairobi.
 
 ## This repository
 
@@ -69,11 +69,18 @@ The NJIRU website, built with HTML, JavaScript and Tailwind CSS.
 | `index.html` | Home |
 | `services.html` | Services |
 | `deliver.html` | How we deliver |
-| `team.html` | Founder message and partners |
+| `team.html` | Team message and partners |
 | `internships.html` | Internship programme and interest form |
 | `contact.html` | Contact form and FAQs |
 | `shared.js` | Menu, forms, FAQs and animations |
 | `styles.css` | Compiled Tailwind styles |
+
+### Site features
+
+- Page transitions, scroll-in blocks and hover effects, reduced or switched off for visitors who prefer less motion
+- Contact form that prepares a WhatsApp or email message
+- Grouped FAQs, linked from every footer
+- Internship interest form (the programme is not yet open)
 
 ### Run it locally
 

@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ['Availability & duration', 'availability'], ['Links', 'links'], ['Relevant technical skills', 'skills'],
       ['Why are you interested?', 'interest']];
     const draft = () => ({
-      subject: `NJIRU Internship Application — ${$('intern-role').value}`,
+      subject: `NJIRU Internship Interest — ${$('intern-role').value}`,
       body: 'Hello NJIRU,\n\n' + fields.map(([label, id]) => `${label}: ${$('intern-' + id).value.trim()}`).join('\n'),
     });
     const show = () => {
