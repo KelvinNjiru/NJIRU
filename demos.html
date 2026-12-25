@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demos — NJIRU</title>
+  <meta name="description" content="Sample clinic, school and shop websites you can try." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%23151719'/%3E%3Cpath d='M22 92V24L82 96' stroke='%23F1F2F0' stroke-width='6' fill='none'/%3E%3Cpath d='M36 92V44L98 92V24H82V74L36 24' stroke='%23F1F2F0' stroke-width='6' fill='none'/%3E%3Cline x1='29' y1='24' x2='90' y2='96' stroke='%23D49A3A' stroke-width='5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN for standalone preview & layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            graphite: {
+              bg: '#151719',
+              surface: '#1D2225',
+              elevated: '#252B2F',
+              border: '#363D41',
+            },
+            ink: {
+              primary: '#F1F2F0',
+              secondary: '#A9B0B3',
+              muted: '#7C8589',
+            },
+            silver: '#C4C9CB',
+            amberAccent: '#D49A3A',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html { background:#151719; color-scheme:dark; }
+    main, footer { animation: page-in .55s cubic-bezier(.22,1,.36,1) both; transition: opacity .2s ease; }
+    @keyframes page-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+    body.leaving main, body.leaving footer { animation:none; opacity:0; }
+    a, button, summary { transition: color .25s, background-color .25s, border-color .25s; }
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+    @keyframes frame-swap {
+      from { opacity: .45; transform: scale(.985); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .frame-animating {
+      animation: frame-swap .32s cubic-bezier(.22,1,.36,1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      main, footer, .reveal, .frame-animating { animation:none; transition:none; opacity:1; transform:none; }
+    }
+  </style>
+</head>
+<body class="bg-graphite-bg text-ink-primary font-sans antialiased flex flex-col min-h-screen selection:bg-silver selection:text-graphite-bg overflow-x-hidden">
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-graphite-bg/95 backdrop-blur-sm border-b border-graphite-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="inline-flex items-center gap-2.5 select-none shrink-0" aria-label="NJIRU Home">
+        <svg viewBox="0 0 120 120" fill="none" class="w-7 h-7 sm:w-8 sm:h-8 shrink-0" aria-hidden="true">
+          <path d="M22 92V24L82 96" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+          <path d="M36 92V44L98 92V24H82V74L36 24" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+          <path d="M22 92H36" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" />
+          <line x1="29" y1="24" x2="90" y2="96" stroke="#D49A3A" stroke-width="3.2" stroke-linecap="square" />
+        </svg>
+        <span class="font-semibold tracking-[0.26em] text-[15px] text-ink-primary leading-none">NJIRU.</span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-6" aria-label="Primary Navigation">
+        <a href="services.html" data-nav-page="services.html" class="text-[12px] font-mono text-ink-secondary hover:text-ink-primary transition-colors">Services</a>
+        <a href="deliver.html" data-nav-page="deliver.html" class="text-[12px] font-mono text-ink-secondary hover:text-ink-primary transition-colors">How We Deliver</a>
+        <a href="team.html" data-nav-page="team.html" class="text-[12px] font-mono text-ink-secondary hover:text-ink-primary transition-colors">Meet the Team</a>
+        <a href="internships.html" data-nav-page="internships.html" class="text-[12px] font-mono text-ink-secondary hover:text-ink-primary transition-colors">Internships</a>
+        <a href="demos.html" data-nav-page="demos.html" class="text-[12px] font-mono text-ink-primary font-medium transition-colors">Design Samples</a>
+        <a href="contact.html" data-nav-page="contact.html" class="text-[12px] font-mono text-ink-secondary hover:text-ink-primary transition-colors">Contact</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="contact.html" class="hidden sm:inline-flex items-center justify-center h-9 px-4 border border-silver bg-silver text-graphite-bg text-[13px] font-mono font-medium hover:bg-ink-primary transition-colors">Start a Project</a>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center w-9 h-9 border border-graphite-border bg-graphite-surface text-ink-primary cursor-pointer" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-nav">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="hidden lg:hidden border-t border-graphite-border bg-graphite-surface" aria-label="Mobile Navigation">
+      <div class="grid grid-cols-2 sm:grid-cols-3 divide-x divide-y divide-graphite-border">
+        <a href="services.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[13px] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Services</a>
+        <a href="deliver.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[13px] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">How We Deliver</a>
+        <a href="team.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[13px] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Meet the Team</a>
+        <a href="internships.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[13px] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Internships</a>
+        <a href="demos.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[13px] text-ink-primary bg-graphite-elevated">Demos</a>
+        <a href="contact.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[13px] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="page-demos" class="page-view flex-1">
+    <!-- Hero Section -->
+    <section class="border-b border-graphite-border bg-graphite-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div class="lg:col-span-8">
+            <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted mb-4">
+              <span class="w-1.5 h-1.5 bg-amberAccent inline-block animate-pulse"></span>
+              <span>Work in Action · Live Interactive Previews</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-medium tracking-tight text-ink-primary leading-[1.08]">
+              Try it before you ask for it
+            </h1>
+            <p class="mt-4 text-[15px] sm:text-base text-ink-secondary max-w-2xl leading-relaxed">
+              No static screenshots. These are working sample websites you can click through, filter, and test right inside this page—built for how businesses in Kenya actually sell and book.
+            </p>
+          </div>
+          <div class="lg:col-span-4 lg:text-right">
+            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">Click any preview below</p>
+            <p class="font-mono text-[12px] text-silver mt-1">Scroll, tap filters &amp; test WhatsApp flows</p>
+          </div>
+        </div>
+
+        <!-- Quick-Jump Enticing Selector Strip -->
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a
+            href="#demo-clinic"
+            class="reveal group p-5 border border-graphite-border bg-graphite-surface hover:border-amberAccent transition-colors flex items-start justify-between gap-4"
+          >
+            <div>
+              <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em]">
+                <span class="text-amberAccent">01 / Clinics</span>
+                <span class="text-graphite-border">·</span>
+                <span class="text-ink-muted">Live Embed</span>
+              </div>
+              <h2 class="mt-2 text-lg font-medium text-ink-primary group-hover:text-silver transition-colors">Parklands Care Medical Centre</h2>
+              <p class="mt-1 text-[13px] text-ink-secondary">Filter services, check live EAT opening hours &amp; book on WhatsApp.</p>
+            </div>
+            <span class="w-9 h-9 border border-graphite-border bg-graphite-bg flex items-center justify-center text-silver group-hover:border-amberAccent group-hover:text-amberAccent transition-colors shrink-0">
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </span>
+          </a>
+
+          <a
+            href="#demo-school"
+            class="reveal group p-5 border border-graphite-border bg-graphite-surface hover:border-amberAccent transition-colors flex items-start justify-between gap-4"
+          >
+            <div>
+              <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em]">
+                <span class="text-amberAccent">02 / Schools</span>
+                <span class="text-graphite-border">·</span>
+                <span class="text-ink-muted">Live Embed</span>
+              </div>
+              <h2 class="mt-2 text-lg font-medium text-ink-primary group-hover:text-silver transition-colors">Ridgeview Academy Nairobi</h2>
+              <p class="mt-1 text-[13px] text-ink-secondary">Calculate term fees, inspect bus routes &amp; try the 3-step tour wizard.</p>
+            </div>
+            <span class="w-9 h-9 border border-graphite-border bg-graphite-bg flex items-center justify-center text-silver group-hover:border-amberAccent group-hover:text-amberAccent transition-colors shrink-0">
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Embedded Live Demos Stack -->
+    <div class="divide-y divide-graphite-border bg-graphite-surface">
+
+      <!-- Demo 01: Parklands Care Medical Centre -->
+      <article id="demo-clinic" class="reveal max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 scroll-mt-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left: Editorial Details -->
+          <div class="lg:col-span-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-3 font-mono text-[11px] uppercase tracking-[0.12em]">
+                <span class="text-amberAccent">01 / Clinics</span>
+                <span class="text-graphite-border">·</span>
+                <span class="text-ink-muted">Live Embed</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-medium tracking-tight text-ink-primary">Parklands Care Medical Centre</h2>
+              <p class="mt-3 text-[14px] text-ink-secondary leading-relaxed">
+                A calm, mobile-first outpatient clinic blueprint. Patients browse departments, check live opening hours, and send an appointment request straight to WhatsApp.
+              </p>
+
+              <div class="mt-6 pt-5 border-t border-graphite-border">
+                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-3">Things to try inside the preview</p>
+                <ul class="space-y-2 font-mono text-[12px] text-ink-secondary">
+                  <li class="flex items-start gap-2.5"><span class="text-amberAccent shrink-0">—</span><span>Filter services by department</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-amberAccent shrink-0">—</span><span>Check live Nairobi (EAT) opening hours</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-amberAccent shrink-0">—</span><span>Pick a slot &amp; request a visit on WhatsApp</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a
+                href="https://parklandscare-demo.netlify.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex h-11 px-5 items-center gap-2 bg-silver text-graphite-bg text-[13px] font-medium hover:bg-ink-primary transition-colors"
+              >
+                Open full screen
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+              <a
+                href="https://wa.me/254110156986?text=I%20tried%20the%20clinic%20demo."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex h-11 px-5 items-center border border-graphite-border bg-graphite-bg text-[13px] text-ink-primary hover:border-silver transition-colors"
+              >
+                Discuss a similar build
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Browser Frame -->
+          <div class="lg:col-span-8">
+            <div class="border border-graphite-border bg-graphite-bg overflow-hidden">
+              <!-- Frame Top Bar -->
+              <div class="h-11 px-4 border-b border-graphite-border bg-graphite-elevated flex items-center justify-between gap-3">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-graphite-border"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-graphite-border"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-graphite-border"></span>
+                </div>
+                <span class="font-mono text-[11px] text-ink-muted truncate hidden sm:inline">parklandscare-demo.netlify.app</span>
+                <div class="flex items-center gap-2">
+                  <!-- Desktop / Mobile Viewport Toggle -->
+                  <div class="inline-flex border border-graphite-border bg-graphite-bg" role="group" aria-label="Preview viewport">
+                    <button
+                      type="button"
+                      data-target="frame-clinic"
+                      data-mode="desktop"
+                      class="viewport-btn px-2.5 h-7 font-mono text-[10px] uppercase tracking-wider bg-silver text-graphite-bg cursor-pointer"
+                    >
+                      Desktop
+                    </button>
+                    <button
+                      type="button"
+                      data-target="frame-clinic"
+                      data-mode="mobile"
+                      class="viewport-btn px-2.5 h-7 font-mono text-[10px] uppercase tracking-wider text-ink-secondary hover:text-ink-primary cursor-pointer"
+                    >
+                      Mobile
+                    </button>
+                  </div>
+                  <a
+                    href="https://parklandscare-demo.netlify.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 font-mono text-[11px] text-silver hover:text-ink-primary shrink-0 pl-1"
+                  >
+                    Open <i data-lucide="external-link" class="w-3 h-3"></i>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Live Interactive Embedded Preview -->
+              <div class="relative bg-graphite-bg flex justify-center overflow-hidden">
+                <div id="frame-clinic" class="w-full aspect-[16/10] transition-all duration-300 ease-out">
+                  <iframe
+                    src="https://parklandscare-demo.netlify.app"
+                    title="Parklands Care Medical Centre Live Preview"
+                    class="w-full h-full border-0 bg-white"
+                    loading="lazy"
+                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                  ></iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Demo 02: Ridgeview Academy Nairobi -->
+      <article id="demo-school" class="reveal max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 scroll-mt-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left: Interactive Browser Frame -->
+          <div class="lg:col-span-8 order-2 lg:order-1">
+            <div class="border border-graphite-border bg-graphite-bg overflow-hidden">
+              <!-- Frame Top Bar -->
+              <div class="h-11 px-4 border-b border-graphite-border bg-graphite-elevated flex items-center justify-between gap-3">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-graphite-border"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-graphite-border"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-graphite-border"></span>
+                </div>
+                <span class="font-mono text-[11px] text-ink-muted truncate hidden sm:inline">ridgeviewacademy.netlify.app</span>
+                <div class="flex items-center gap-2">
+                  <!-- Desktop / Mobile Viewport Toggle -->
+                  <div class="inline-flex border border-graphite-border bg-graphite-bg" role="group" aria-label="Preview viewport">
+                    <button
+                      type="button"
+                      data-target="frame-school"
+                      data-mode="desktop"
+                      class="viewport-btn px-2.5 h-7 font-mono text-[10px] uppercase tracking-wider bg-silver text-graphite-bg cursor-pointer"
+                    >
+                      Desktop
+                    </button>
+                    <button
+                      type="button"
+                      data-target="frame-school"
+                      data-mode="mobile"
+                      class="viewport-btn px-2.5 h-7 font-mono text-[10px] uppercase tracking-wider text-ink-secondary hover:text-ink-primary cursor-pointer"
+                    >
+                      Mobile
+                    </button>
+                  </div>
+                  <a
+                    href="https://ridgeviewacademy.netlify.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 font-mono text-[11px] text-silver hover:text-ink-primary shrink-0 pl-1"
+                  >
+                    Open <i data-lucide="external-link" class="w-3 h-3"></i>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Live Interactive Embedded Preview -->
+              <div class="relative bg-graphite-bg flex justify-center overflow-hidden">
+                <div id="frame-school" class="w-full aspect-[16/10] transition-all duration-300 ease-out">
+                  <iframe
+                    src="https://ridgeviewacademy.netlify.app"
+                    title="Ridgeview Academy Nairobi Live Preview"
+                    class="w-full h-full border-0 bg-white"
+                    loading="lazy"
+                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                  ></iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Editorial Details -->
+          <div class="lg:col-span-4 order-1 lg:order-2 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-3 font-mono text-[11px] uppercase tracking-[0.12em]">
+                <span class="text-amberAccent">02 / Schools</span>
+                <span class="text-graphite-border">·</span>
+                <span class="text-ink-muted">Live Embed</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-medium tracking-tight text-ink-primary">Ridgeview Academy Nairobi</h2>
+              <p class="mt-3 text-[14px] text-ink-secondary leading-relaxed">
+                A structured CBC day and junior school website. Parents compare grade levels, estimate term fees with optional add-ons, inspect bus routes, and book a school tour.
+              </p>
+
+              <div class="mt-6 pt-5 border-t border-graphite-border">
+                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted mb-3">Things to try inside the preview</p>
+                <ul class="space-y-2 font-mono text-[12px] text-ink-secondary">
+                  <li class="flex items-start gap-2.5"><span class="text-amberAccent shrink-0">—</span><span>Explore grade levels (PP1–Grade 9)</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-amberAccent shrink-0">—</span><span>Toggle add-ons in the fee calculator</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-amberAccent shrink-0">—</span><span>Inspect bus routes &amp; the tour wizard</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a
+                href="https://ridgeviewacademy.netlify.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex h-11 px-5 items-center gap-2 bg-silver text-graphite-bg text-[13px] font-medium hover:bg-ink-primary transition-colors"
+              >
+                Open full screen
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+              <a
+                href="https://wa.me/254110156986?text=I%20tried%20the%20school%20demo."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex h-11 px-5 items-center border border-graphite-border bg-graphite-bg text-[13px] text-ink-primary hover:border-silver transition-colors"
+              >
+                Discuss a similar build
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-graphite-bg border-t border-graphite-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-graphite-border">
+        <div>
+          <a href="index.html" class="inline-flex items-center gap-2.5 select-none">
+            <svg viewBox="0 0 120 120" fill="none" class="w-6 h-6 shrink-0" aria-hidden="true">
+              <path d="M22 92V24L82 96" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+              <path d="M36 92V44L98 92V24H82V74L36 24" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+              <path d="M22 92H36" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" />
+              <line x1="29" y1="24" x2="90" y2="96" stroke="#D49A3A" stroke-width="3.2" stroke-linecap="square" />
+            </svg>
+            <span class="font-semibold tracking-[0.26em] text-[14px] text-ink-primary leading-none">NJIRU</span>
+          </a>
+          <p class="font-mono text-[13px] text-ink-muted mt-2">Business, connected. · Nairobi, Kenya.</p>
+        </div>
+        <nav class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[13px] text-ink-secondary" aria-label="Footer Navigation">
+          <a href="services.html" class="hover:text-ink-primary transition-colors">Services</a>
+          <a href="deliver.html" class="hover:text-ink-primary transition-colors">How We Deliver</a>
+          <a href="team.html" class="hover:text-ink-primary transition-colors">Meet the Team</a>
+          <a href="internships.html" class="hover:text-ink-primary transition-colors">Internships</a>
+          <a href="demos.html" class="hover:text-ink-primary transition-colors">Demos</a>
+          <a href="contact.html" class="hover:text-ink-primary transition-colors">Contact</a>
+          <a href="contact.html#faq" class="hover:text-ink-primary transition-colors">FAQs</a>
+          <a href="https://wa.me/254110156986" target="_blank" rel="noopener noreferrer" aria-label="Chat with the team on WhatsApp" class="inline-flex items-center justify-center w-7 h-7 border border-graphite-border bg-graphite-surface text-silver hover:border-silver hover:text-ink-primary transition-colors">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          </a>
+        </nav>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-[13px] text-ink-muted">
+        <p>&copy; 2026 NJIRU. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/254110156986" target="_blank" rel="noopener noreferrer" aria-label="Chat with the team on WhatsApp" title="Chat with the team on WhatsApp" class="fixed bottom-5 right-5 z-40 w-12 h-12 border border-graphite-border bg-graphite-surface text-ink-primary flex items-center justify-center hover:border-silver hover:bg-graphite-elevated transition-colors">
+    <i data-lucide="message-circle" class="w-5 h-5 text-silver"></i>
+  </a>
+
+  <script src="shared.js"></script>
+  <script>
+    // Fallback mobile menu toggle & Lucide icon initialization if shared.js isn't present in preview
+    function closeMobileMenu() {
+      const mobileNav = document.getElementById('mobile-nav');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      if (mobileNav && mobileMenuBtn) {
+        mobileNav.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (menuBtn && mobileNav) {
+      menuBtn.addEventListener('click', () => {
+        const isHidden = mobileNav.classList.contains('hidden');
+        mobileNav.classList.toggle('hidden', !isHidden);
+        menuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+    }
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+
+    // Desktop / Mobile Viewport Preview Switcher
+    document.querySelectorAll('.viewport-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.target;
+        const mode = btn.dataset.mode;
+        const frame = document.getElementById(targetId);
+        if (!frame) return;
+
+        // Toggle active button styles within the same group
+        const group = btn.parentElement;
+        group.querySelectorAll('.viewport-btn').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-silver', active);
+          b.classList.toggle('text-graphite-bg', active);
+          b.classList.toggle('text-ink-secondary', !active);
+        });
+
+        // Switch frame width between full desktop and mobile (390px)
+        frame.classList.remove('frame-animating');
+        void frame.offsetWidth;
+        frame.classList.add('frame-animating');
+
+        if (mode === 'mobile') {
+          frame.classList.remove('w-full', 'aspect-[16/10]');
+          frame.classList.add('w-[390px]', 'max-w-full', 'h-[620px]', 'border-x', 'border-graphite-border');
+        } else {
+          frame.classList.remove('w-[390px]', 'max-w-full', 'h-[620px]', 'border-x', 'border-graphite-border');
+          frame.classList.add('w-full', 'aspect-[16/10]');
+        }
+      });
+    });
+
+    // Self-contained Scroll Reveal Observer for .reveal blocks
+    const revealEls = document.querySelectorAll('.reveal');
+    function showVisibleReveals() {
+      revealEls.forEach((el) => {
+        if (el.classList.contains('is-visible')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.95) {
+          el.classList.add('is-visible');
+        }
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.01, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach((el) => revealObserver.observe(el));
+    }
+
+    // Immediate check on load & scroll fallback for tall/mobile sections
+    showVisibleReveals();
+    window.addEventListener('scroll', showVisibleReveals, { passive: true });
+    window.addEventListener('resize', showVisibleReveals, { passive: true });
+  </script>
+</body>
+</html>
