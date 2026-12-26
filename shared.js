@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
     .lift{transition:translate .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,background-color .35s,border-color .35s}
     .lift img{transition:scale .8s cubic-bezier(.22,1,.36,1)}
     @media (hover:hover) and (prefers-reduced-motion:no-preference){
-      .lift:hover{translate:0 -6px;box-shadow:0 -2px 0 #D49A3A,0 18px 36px rgba(0,0,0,.4)}
+      .lift:hover{translate:0 -6px;box-shadow:0 -2px 0 #D49A3A,0 18px 36px rgba(60,45,20,.18)}
       .lift:hover img{scale:1.05}
     }`;
   // First in <head>, so the scroll-in animation takes priority while it runs

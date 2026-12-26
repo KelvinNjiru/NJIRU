@@ -13,7 +13,7 @@
   
   <script src="https://unpkg.com/lucide@latest"></script>
 <style>
-  html { background:#151719; color-scheme:dark; }
+  html { background:#FAF7F2; color-scheme:light; }
   main, footer { animation: page-in .55s cubic-bezier(.22,1,.36,1) both; transition: opacity .2s ease; }
   @keyframes page-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
   body.leaving main, body.leaving footer { animation:none; opacity:0; }
@@ -26,9 +26,9 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
     <a href="index.html" class="inline-flex items-center gap-2.5 select-none shrink-0" aria-label="NJIRU Home">
       <svg viewBox="0 0 120 120" fill="none" class="w-7 h-7 sm:w-8 sm:h-8 shrink-0" aria-hidden="true">
-        <path d="M22 92V24L82 96" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
-        <path d="M36 92V44L98 92V24H82V74L36 24" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
-        <path d="M22 92H36" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" />
+        <path d="M22 92V24L82 96" stroke="#1F2326" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+        <path d="M36 92V44L98 92V24H82V74L36 24" stroke="#1F2326" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+        <path d="M22 92H36" stroke="#1F2326" stroke-width="4.5" stroke-linecap="square" />
         <line x1="29" y1="24" x2="90" y2="96" stroke="#D49A3A" stroke-width="3.2" stroke-linecap="square" />
       </svg>
       <span class="font-semibold tracking-[0.26em] text-[15px] text-ink-primary leading-none">NJIRU.</span>
@@ -38,6 +38,7 @@
       <a href="deliver.html" data-nav-page="deliver.html" class="text-[12px] font-mono text-ink-secondary hover:text-ink-primary transition-colors">How We Deliver</a>
       <a href="team.html" data-nav-page="team.html" class="text-[12px] font-mono text-ink-secondary hover:text-ink-primary transition-colors">Meet the Team</a>
       <a href="internships.html" data-nav-page="internships.html" class="text-[12px] font-mono text-ink-secondary hover:text-ink-primary transition-colors">Internships</a>
+      <a href="demos.html" data-nav-page="demos.html" class="text-[12px] font-mono text-ink-secondary hover:text-ink-primary transition-colors">Demos</a>
       <a href="contact.html" data-nav-page="contact.html" class="text-[12px] font-mono text-ink-secondary hover:text-ink-primary transition-colors">Contact</a>
     </nav>
     <div class="flex items-center gap-3">
@@ -48,14 +49,8 @@
     </div>
   </div>
   <nav id="mobile-nav" class="hidden lg:hidden border-t border-graphite-border bg-graphite-surface" aria-label="Mobile Navigation">
-    <div class="grid grid-cols-2 sm:grid-cols-3 divide-x divide-y divide-graphite-border">
-      <a href="services.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[13px] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Services</a>
-      <a href="deliver.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[13px] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">How We Deliver</a>
-      <a href="team.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[13px] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Meet the Team</a>
-      <a href="internships.html" onclick="closeMobileMenu()" class="py-3.5 px-4 text-center font-mono text-[13px] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Internships</a>
-      <a href="contact.html" onclick="closeMobileMenu()" class="col-span-2 sm:col-span-1 py-3.5 px-4 text-center font-mono text-[13px] text-ink-secondary hover:text-ink-primary hover:bg-graphite-elevated">Contact</a>
-    </div>
-  </nav>
+<div class="flex flex-col overflow-y-auto py-2" style="max-height:calc(100dvh - 4rem);overscroll-behavior:contain"><a href="services.html" data-nav-page="services.html" onclick="closeMobileMenu()" class="shrink-0 py-4 px-6 text-[15px] text-ink-secondary hover:text-ink-primary">Services</a><a href="deliver.html" data-nav-page="deliver.html" onclick="closeMobileMenu()" class="shrink-0 py-4 px-6 text-[15px] text-ink-secondary hover:text-ink-primary">How We Deliver</a><a href="team.html" data-nav-page="team.html" onclick="closeMobileMenu()" class="shrink-0 py-4 px-6 text-[15px] text-ink-secondary hover:text-ink-primary">Meet the Team</a><a href="internships.html" data-nav-page="internships.html" onclick="closeMobileMenu()" class="shrink-0 py-4 px-6 text-[15px] text-ink-secondary hover:text-ink-primary">Internships</a><a href="demos.html" data-nav-page="demos.html" onclick="closeMobileMenu()" class="shrink-0 py-4 px-6 text-[15px] text-ink-secondary hover:text-ink-primary">Demos</a><a href="contact.html" data-nav-page="contact.html" onclick="closeMobileMenu()" class="shrink-0 py-4 px-6 text-[15px] text-ink-secondary hover:text-ink-primary">Contact</a></div>
+</nav>
 </header>
 <main id="page-deliver" class="page-view flex-1">
     <section class="border-b border-graphite-border bg-graphite-bg">
@@ -148,9 +143,9 @@
       <div>
         <a href="index.html" class="inline-flex items-center gap-2.5 select-none">
           <svg viewBox="0 0 120 120" fill="none" class="w-6 h-6 shrink-0" aria-hidden="true">
-            <path d="M22 92V24L82 96" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
-            <path d="M36 92V44L98 92V24H82V74L36 24" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
-            <path d="M22 92H36" stroke="#F1F2F0" stroke-width="4.5" stroke-linecap="square" />
+            <path d="M22 92V24L82 96" stroke="#1F2326" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M36 92V44L98 92V24H82V74L36 24" stroke="#1F2326" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M22 92H36" stroke="#1F2326" stroke-width="4.5" stroke-linecap="square" />
             <line x1="29" y1="24" x2="90" y2="96" stroke="#D49A3A" stroke-width="3.2" stroke-linecap="square" />
           </svg>
           <span class="font-semibold tracking-[0.26em] text-[14px] text-ink-primary leading-none">NJIRU</span>
@@ -162,6 +157,7 @@
         <a href="deliver.html" class="hover:text-ink-primary transition-colors">How We Deliver</a>
         <a href="team.html" class="hover:text-ink-primary transition-colors">Meet the Team</a>
         <a href="internships.html" class="hover:text-ink-primary transition-colors">Internships</a>
+        <a href="demos.html" class="hover:text-ink-primary transition-colors">Demos</a>
         <a href="contact.html" class="hover:text-ink-primary transition-colors">Contact</a>
         <a href="contact.html#faq" class="hover:text-ink-primary transition-colors">FAQs</a>
         <a href="https://wa.me/254110156986" target="_blank" rel="noopener noreferrer" aria-label="Chat with the team on WhatsApp" class="inline-flex items-center justify-center w-7 h-7 border border-graphite-border bg-graphite-surface text-silver hover:border-silver hover:text-ink-primary transition-colors"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i></a>

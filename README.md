@@ -72,6 +72,8 @@ The NJIRU website, built with HTML, JavaScript and Tailwind CSS.
 | `team.html` | Team message and partners |
 | `internships.html` | Internship programme and interest form |
 | `contact.html` | Contact form and FAQs |
+| `demos.html` | Live sample websites |
+| `demo.html` | Shop order demo |
 | `shared.js` | Menu, forms, FAQs and animations |
 | `styles.css` | Compiled Tailwind styles |
 
