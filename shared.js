@@ -24,9 +24,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
 document.addEventListener('DOMContentLoaded', () => {
   const $ = (id) => document.getElementById(id);
-  const TO = 'nyagakevin822@gmail.com';
+  const TO = 'hello@njiru.co.ke';
   const mail = (subject, body) => `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
   document.querySelectorAll('.faq-trigger').forEach((btn) => btn.addEventListener('click', () => {
@@ -38,22 +39,49 @@ document.addEventListener('DOMContentLoaded', () => {
   const contact = $('contact-form');
   if (contact) {
     const update = () => {
-      const status = contact.querySelector('[name=businessStatus]:checked').value;
-      const path = $('contact-pathway').value;
-      const name = $('contact-name').value.trim();
-      const phone = $('contact-phone').value.trim();
-      const context = $('contact-context').value.trim();
-      const body = ['Hello NJIRU,', name && `Name: ${name}`, phone && `Phone: ${phone}`, `Business status: ${status}`, `Inquiry pathway: ${path}`,
-        context || "I'd like to discuss how NJIRU can help."].filter(Boolean).join('\n');
-      $('wa-inquiry-btn').href = `https://wa.me/254110156986?text=${encodeURIComponent(body)}`;
-      $('email-inquiry-btn').href = mail(`NJIRU Inquiry — ${path}`, body);
+      const statusEl = contact.querySelector('[name=businessStatus]:checked');
+      const status = statusEl ? statusEl.value : 'Starting';
+      const pathway = $('contact-pathway') ? $('contact-pathway').value : 'Starting a Business';
+      const name = $('contact-name') ? $('contact-name').value.trim() : '';
+      const phone = $('contact-phone') ? $('contact-phone').value.trim() : '';
+      const context = $('contact-context') ? $('contact-context').value.trim() : '';
+      const subject = `NJIRU Inquiry — ${pathway}`;
+      const body = [
+        'Hello NJIRU,',
+        name && `Name: ${name}`,
+        phone && `Phone: ${phone}`,
+        `Business status: ${status}`,
+        `Inquiry pathway: ${pathway}`,
+        context || "I'd like to discuss how NJIRU can help."
+      ].filter(Boolean).join('\n');
+
+      if ($('wa-inquiry-btn')) $('wa-inquiry-btn').href = `https://wa.me/254110156986?text=${encodeURIComponent(body)}`;
+      if ($('email-inquiry-btn')) $('email-inquiry-btn').href = mail(subject, body);
+      if ($('contact-preview-subject')) $('contact-preview-subject').textContent = subject;
+      if ($('contact-preview-body')) $('contact-preview-body').textContent = body;
     };
+
     // Service buttons arrive as contact.html?path=CONNECT
     const wanted = new URLSearchParams(location.search).get('path');
-    if (wanted) {
+    if (wanted && $('contact-pathway')) {
       $('contact-pathway').value = wanted;
-      if (wanted !== 'Starting a Business') contact.querySelector('[value=Existing]').checked = true;
+      if (wanted !== 'Starting a Business') {
+        const existing = contact.querySelector('[value=Existing]');
+        if (existing) existing.checked = true;
+      }
     }
+
+    const previewBtn = $('toggle-contact-preview-btn');
+    const previewBox = $('contact-email-preview');
+    if (previewBtn && previewBox) {
+      previewBtn.addEventListener('click', () => {
+        update();
+        const willShow = previewBox.classList.contains('hidden');
+        previewBox.classList.toggle('hidden', !willShow);
+        previewBtn.textContent = willShow ? 'Hide email draft' : 'Preview email draft';
+      });
+    }
+
     contact.addEventListener('input', update);
     contact.addEventListener('change', update);
     update();
@@ -97,13 +125,11 @@ document.addEventListener('click', (e) => {
   const href = link.getAttribute('href');
   if (link.target === '_blank' || !/^[\w-]+\.html([?#].*)?$/.test(href)) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  // A jump within the current page never loads a new one, so don't fade it out
   if (link.hash && link.pathname === location.pathname && link.search === location.search) return;
   e.preventDefault();
   document.body.classList.add('leaving');
   setTimeout(() => { location.href = href; }, 200);
 });
-// Restore the page when someone uses the Back button
 window.addEventListener('pageshow', () => document.body.classList.remove('leaving'));
 
 // Ease blocks into view on scroll. Content stays visible if this script doesn't run.
@@ -111,7 +137,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const all = [...document.querySelectorAll('main section:not(:first-of-type) :is(h2, .grid > *, article, details), main > div > article')];
   document.querySelectorAll('.faq-trigger').forEach((b) => all.push(b.parentElement));
-  // Skip anything nested inside another animated block, so nothing moves twice
   const blocks = all.filter((el) => !all.some((other) => other !== el && other.contains(el)));
 
   const style = document.createElement('style');
@@ -126,7 +151,6 @@ document.addEventListener('DOMContentLoaded', () => {
       target.style.transitionDelay = `${delay}ms`;
       target.classList.add('reveal-go');
       target.classList.remove('reveal');
-      // Hand the element back to its normal hover styles afterwards
       setTimeout(() => { target.classList.remove('reveal-go'); target.style.transitionDelay = ''; }, delay + 750);
     });
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
@@ -139,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const found = [...document.querySelectorAll('main :is(article, details, .grid > *, .divide-y > *)')]
     .filter((el) => !el.closest('form') && !el.querySelector('form, iframe'));
   const blocks = found.filter((el) => {
-    if (el.parentElement.closest('article')) return false; // the whole card moves, not its parts
+    if (el.parentElement.closest('article')) return false;
     return el.tagName === 'ARTICLE' || !found.some((other) => other !== el && el.contains(other));
   });
   blocks.forEach((el) => el.classList.add('lift'));
@@ -152,6 +176,5 @@ document.addEventListener('DOMContentLoaded', () => {
       .lift:hover{translate:0 -6px;box-shadow:0 -2px 0 #D49A3A,0 18px 36px rgba(60,45,20,.18)}
       .lift:hover img{scale:1.05}
     }`;
-  // First in <head>, so the scroll-in animation takes priority while it runs
   document.head.prepend(style);
 });
