@@ -154,19 +154,61 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const intern = $('internship-form');
   if (intern) {
-    const fields = [['Full name', 'name'], ['Email address', 'email'], ['City and state in Nigeria', 'location'],
-      ['Preferred internship role', 'role'], ['School or educational background', 'education'],
-      ['Availability & duration', 'availability'], ['Links', 'links'], ['Relevant technical skills', 'skills'],
-      ['Why are you interested?', 'interest']];
-    const draft = () => ({
-      subject: `NJIRU Internship Interest — ${$('intern-role').value}`,
-      body: 'Hello NJIRU,\n\n' + fields.map(([label, id]) => `${label}: ${$('intern-' + id).value.trim()}`).join('\n'),
-    });
+    const val = (id) => ($(id) ? $(id).value.trim() : '');
+    const draft = () => {
+      const name = val('intern-name');
+      const email = val('intern-email');
+      const locationStr = val('intern-location');
+      const role = val('intern-role') || 'Software Development Intern';
+      const education = val('intern-education');
+      const availability = val('intern-availability');
+      const links = val('intern-links');
+      const skills = val('intern-skills');
+      const interest = val('intern-interest');
+
+      const subject = name
+        ? `NJIRU Internship Interest — ${role} (${name})`
+        : `NJIRU Internship Interest — ${role}`;
+
+      const overviewLines = [
+        name && `• Name: ${name}`,
+        email && `• Email: ${email}`,
+        locationStr && `• Location: ${locationStr}`,
+        education && `• Background: ${education}`,
+        availability && `• Availability & Duration: ${availability}`,
+        links && `• Links: ${links}`
+      ].filter(Boolean);
+
+      const sections = [
+        'Hello NJIRU Team,',
+        '',
+        `I would like to register my interest for the ${role} role with the following details:`,
+        '',
+        'Applicant Overview:',
+        ...(overviewLines.length ? overviewLines : ['• Details to be shared']),
+        '',
+        'Relevant Technical Skills:',
+        skills || 'Not provided yet',
+        '',
+        'Motivation / Interest:',
+        interest || 'Not provided yet',
+        '',
+        'Kind regards,',
+        name || 'Applicant'
+      ];
+
+      return {
+        subject,
+        body: sections.join('\n')
+      };
+    };
+
     const show = () => {
       const d = draft();
-      $('draft-subject-out').textContent = d.subject;
-      $('draft-body-out').textContent = d.body;
+      if ($('draft-subject-out')) $('draft-subject-out').textContent = d.subject;
+      if ($('draft-body-out')) $('draft-body-out').textContent = d.body;
     };
+
     intern.addEventListener('input', show);
     intern.addEventListener('change', show);
     intern.addEventListener('submit', (e) => {
@@ -174,12 +216,18 @@ document.addEventListener('DOMContentLoaded', () => {
       const d = draft();
       location.href = mail(d.subject, d.body);
     });
-    $('toggle-draft-btn').addEventListener('click', () => { show(); $('draft-preview-box').classList.toggle('hidden'); });
+    if ($('toggle-draft-btn')) {
+      $('toggle-draft-btn').addEventListener('click', () => {
+        show();
+        if ($('draft-preview-box')) $('draft-preview-box').classList.toggle('hidden');
+      });
+    }
     window.selectInternshipRole = (role) => {
-      $('intern-role').value = role;
+      if ($('intern-role')) $('intern-role').value = role;
       show();
-      $('apply-form-card').scrollIntoView({ behavior: 'smooth' });
+      if ($('apply-form-card')) $('apply-form-card').scrollIntoView({ behavior: 'smooth' });
     };
+    show();
   }
 });
 
