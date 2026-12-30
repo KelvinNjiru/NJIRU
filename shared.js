@@ -28,7 +28,20 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
   const $ = (id) => document.getElementById(id);
   const TO = 'hello@njiru.co.ke';
+  const LEAD_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwoFLfgXdSWEXr02PbkNM7aokzzwaMSDfPlT7GFnnbZko3u-4mDZknNdH3ky0juyblX/exec';
+
   const mail = (subject, body) => `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  const sendLeadToSheet = (payload) => {
+    if (!LEAD_WEB_APP_URL) return;
+    fetch(LEAD_WEB_APP_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  };
 
   document.querySelectorAll('.faq-trigger').forEach((btn) => btn.addEventListener('click', () => {
     const open = btn.getAttribute('aria-expanded') !== 'true';
@@ -38,27 +51,76 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const contact = $('contact-form');
   if (contact) {
-    const update = () => {
+    const getFormValues = () => {
       const statusEl = contact.querySelector('[name=businessStatus]:checked');
-      const status = statusEl ? statusEl.value : 'Starting';
-      const pathway = $('contact-pathway') ? $('contact-pathway').value : 'Starting a Business';
-      const name = $('contact-name') ? $('contact-name').value.trim() : '';
-      const phone = $('contact-phone') ? $('contact-phone').value.trim() : '';
-      const context = $('contact-context') ? $('contact-context').value.trim() : '';
-      const subject = `NJIRU Inquiry — ${pathway}`;
-      const body = [
-        'Hello NJIRU,',
-        name && `Name: ${name}`,
-        phone && `Phone: ${phone}`,
-        `Business status: ${status}`,
-        `Inquiry pathway: ${pathway}`,
-        context || "I'd like to discuss how NJIRU can help."
-      ].filter(Boolean).join('\n');
+      const statusRaw = statusEl ? statusEl.value : 'Starting';
+      const statusLabel = statusRaw === 'Starting'
+        ? 'Starting a Business'
+        : statusRaw === 'Existing'
+          ? 'Existing Business'
+          : statusRaw;
+      return {
+        statusRaw,
+        statusLabel,
+        pathway: $('contact-pathway') ? $('contact-pathway').value : 'Starting a Business',
+        name: $('contact-name') ? $('contact-name').value.trim() : '',
+        phone: $('contact-phone') ? $('contact-phone').value.trim() : '',
+        context: $('contact-context') ? $('contact-context').value.trim() : ''
+      };
+    };
 
-      if ($('wa-inquiry-btn')) $('wa-inquiry-btn').href = `https://wa.me/254110156986?text=${encodeURIComponent(body)}`;
-      if ($('email-inquiry-btn')) $('email-inquiry-btn').href = mail(subject, body);
-      if ($('contact-preview-subject')) $('contact-preview-subject').textContent = subject;
-      if ($('contact-preview-body')) $('contact-preview-body').textContent = body;
+    const update = () => {
+      const { statusLabel, pathway, name, phone, context } = getFormValues();
+      const subject = name
+        ? `New NJIRU Inquiry — ${pathway} (${name})`
+        : `New NJIRU Inquiry — ${pathway}`;
+
+      const detailsText = context || "I'd like to discuss how NJIRU can help with this.";
+      const summaryLines = [
+        name && `• Name: ${name}`,
+        phone && `• Phone / WhatsApp: ${phone}`,
+        `• Business Status: ${statusLabel}`,
+        `• Pathway: ${pathway}`
+      ].filter(Boolean);
+
+      const body = [
+        'Hello NJIRU Team,',
+        '',
+        'I am reaching out regarding a new inquiry with the following details:',
+        '',
+        ...summaryLines,
+        '',
+        'Project / Request Details:',
+        detailsText,
+        '',
+        'Kind regards,',
+        name || 'Prospective Client'
+      ].join('\n');
+
+      if ($('wa-inquiry-btn')) {
+        $('wa-inquiry-btn').href = `https://wa.me/254110156986?text=${encodeURIComponent(body)}`;
+      }
+      if ($('email-inquiry-btn')) {
+        $('email-inquiry-btn').href = mail(subject, body);
+      }
+      if ($('contact-preview-subject')) {
+        $('contact-preview-subject').textContent = subject;
+      }
+      if ($('contact-preview-body')) {
+        $('contact-preview-body').textContent = body;
+      }
+    };
+
+    const sendCurrentLead = () => {
+      const { statusLabel, pathway, name, phone, context } = getFormValues();
+      sendLeadToSheet({
+        venture: 'NJIRU',
+        name,
+        whatsapp: phone,
+        selection: pathway,
+        details: context || "I'd like to discuss how NJIRU can help with this.",
+        location: statusLabel
+      });
     };
 
     // Service buttons arrive as contact.html?path=CONNECT
@@ -81,6 +143,9 @@ document.addEventListener('DOMContentLoaded', () => {
         previewBtn.textContent = willShow ? 'Hide email draft' : 'Preview email draft';
       });
     }
+
+    if ($('wa-inquiry-btn')) $('wa-inquiry-btn').addEventListener('click', sendCurrentLead);
+    if ($('email-inquiry-btn')) $('email-inquiry-btn').addEventListener('click', sendCurrentLead);
 
     contact.addEventListener('input', update);
     contact.addEventListener('change', update);
