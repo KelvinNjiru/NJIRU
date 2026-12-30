@@ -94,7 +94,8 @@ Then open `http://localhost:5500`.
 
 ### Editing styles
 
-`styles.css` is compiled. A Tailwind class that isn't already in it has no effect until the file is rebuilt with Tailwind CSS v3, using the NJIRU colour and font settings.
+`styles.css` is compiled. A Tailwind class that isn't already in it has no effect until the file is rebuilt with Tailwind CSS v3, using `tailwind.config.js` and `input.css`:
+`npx tailwindcss@3.4.17 -i input.css -o styles.css --minify`.
 
 ## Contact
 

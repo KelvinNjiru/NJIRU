@@ -245,7 +245,7 @@ document.addEventListener('click', (e) => {
 });
 window.addEventListener('pageshow', () => document.body.classList.remove('leaving'));
 
-// Ease blocks into view on scroll. Content stays visible if this script doesn't run.
+// Ease blocks into view in both scroll directions. Content stays visible if this script doesn't run.
 document.addEventListener('DOMContentLoaded', () => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const all = [...document.querySelectorAll('main section:not(:first-of-type) :is(h2, .grid > *, article, details), main > div > article')];
@@ -253,41 +253,124 @@ document.addEventListener('DOMContentLoaded', () => {
   const blocks = all.filter((el) => !all.some((other) => other !== el && other.contains(el)));
 
   const style = document.createElement('style');
-  style.textContent = `.reveal{opacity:0;transform:translateY(24px)}
-    .reveal-go{transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}`;
+  style.textContent = `.reveal{opacity:0;transform:translateY(var(--from,18px)) scale(.985)}
+    .reveal-go.reveal-go{transition:opacity .4s ease,transform .45s cubic-bezier(.22,1,.36,1),translate .25s,scale .15s}`;
   document.head.appendChild(style);
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.filter((e) => e.isIntersecting).forEach(({ target }, i) => {
-      observer.unobserve(target);
-      const delay = Math.min(i, 4) * 90;
+  const enter = new IntersectionObserver((entries) => {
+    entries.filter((e) => e.isIntersecting && e.target.classList.contains('reveal')).forEach(({ target }, i) => {
+      const delay = Math.min(i, 4) * 60;
       target.style.transitionDelay = `${delay}ms`;
       target.classList.add('reveal-go');
       target.classList.remove('reveal');
-      setTimeout(() => { target.classList.remove('reveal-go'); target.style.transitionDelay = ''; }, delay + 750);
+      clearTimeout(target.revealTimer);
+      target.revealTimer = setTimeout(() => { target.classList.remove('reveal-go'); target.style.transitionDelay = ''; }, delay + 500);
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: 0.08 });
 
-  blocks.forEach((el) => { el.classList.add('reveal'); observer.observe(el); });
+  // Reset only once a block is fully off screen, so nothing flickers at the edges
+  const leave = new IntersectionObserver((entries) => {
+    entries.filter((e) => !e.isIntersecting).forEach(({ target, boundingClientRect }) => {
+      if (target.contains(document.activeElement)) return;
+      target.style.setProperty('--from', boundingClientRect.top < 0 ? '-18px' : '18px');
+      target.classList.remove('reveal-go');
+      target.classList.add('reveal');
+    });
+  });
+
+  blocks.forEach((el) => { el.classList.add('reveal'); enter.observe(el); leave.observe(el); });
+  // Keyboard users never land on a hidden block
+  document.addEventListener('focusin', (e) => e.target.closest('.reveal')?.classList.remove('reveal'));
 });
 
-// Blocks lift on hover (mouse and trackpad only)
+// Blocks react to the pointer and to touch. Clickable ones also lift.
 document.addEventListener('DOMContentLoaded', () => {
-  const found = [...document.querySelectorAll('main :is(article, details, .grid > *, .divide-y > *)')]
-    .filter((el) => !el.closest('form') && !el.querySelector('form, iframe'));
-  const blocks = found.filter((el) => {
-    if (el.parentElement.closest('article')) return false;
-    return el.tagName === 'ARTICLE' || !found.some((other) => other !== el && el.contains(other));
-  });
-  blocks.forEach((el) => el.classList.add('lift'));
+  const previews = [...document.querySelectorAll('main iframe')].map((f) => f.closest('.border'));
+  const found = [...document.querySelectorAll('main :is(a.block, details, article, .border, .grid > .border-t, .divide-y > *)'), ...previews]
+    .filter((el) => el && !el.matches('a:not(.block), button, input, select, textarea, span, form, section') && !el.closest('form') && !el.querySelector('form'));
+  // Keep the innermost blocks so two layers never move together
+  const blocks = [...new Set(found)].filter((el) => previews.includes(el) || !found.some((o) => o !== el && el.contains(o)));
 
+  blocks.forEach((el) => {
+    el.classList.add('live');
+    if (el.matches('a, details') || previews.includes(el)) el.classList.add('lift');
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--x', `${e.clientX - r.left}px`);
+      el.style.setProperty('--y', `${e.clientY - r.top}px`);
+    });
+    el.addEventListener('pointerdown', (e) => { el.dispatchEvent(new PointerEvent('pointermove', e)); el.classList.add('pressed'); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => el.addEventListener(t, () => setTimeout(() => el.classList.remove('pressed'), 150)));
+  });
+
+  const glow = 'background-image:radial-gradient(220px circle at var(--x,50%) var(--y,50%),rgba(15,118,110,.10),transparent 70%)';
   const style = document.createElement('style');
   style.textContent = `
-    .lift{transition:translate .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,background-color .35s,border-color .35s}
-    .lift img{transition:scale .8s cubic-bezier(.22,1,.36,1)}
-    @media (hover:hover) and (prefers-reduced-motion:no-preference){
-      .lift:hover{translate:0 -6px;box-shadow:0 -2px 0 #D49A3A,0 18px 36px rgba(60,45,20,.18)}
-      .lift:hover img{scale:1.05}
+    .live{transition:translate .25s cubic-bezier(.22,1,.36,1),scale .15s,box-shadow .25s,background-color .25s,border-color .25s}
+    .live.pressed{${glow};border-color:#0F766E}
+    @media (hover:hover){
+      .live:hover{${glow};border-color:#0F766E;box-shadow:inset 3px 0 0 #0F766E}
+    }
+    @media (prefers-reduced-motion:no-preference){
+      @media (hover:hover){.lift:hover{translate:0 -2px;box-shadow:0 10px 24px -6px rgba(17,24,39,.08),0 0 0 1px rgba(15,118,110,.25)}}
+      .live.pressed{scale:.98}
     }`;
   document.head.prepend(style);
+});
+
+// Home hero: switch between the three stages. All stages stay visible without this script.
+document.addEventListener('DOMContentLoaded', () => {
+  const tabs = [...document.querySelectorAll('.hero-tab')];
+  const select = (tab) => tabs.forEach((t) => {
+    const on = t === tab;
+    t.setAttribute('aria-pressed', String(on));
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  });
+  tabs.forEach((t) => t.addEventListener('click', () => select(t)));
+  if (tabs.length) select(tabs[1]);
+});
+
+// Quiet falling particles, drawn only in empty space. Off for reduced motion.
+document.addEventListener('DOMContentLoaded', () => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30';
+  document.body.appendChild(canvas);
+
+  let w, h, dots = [], busy = [], frame = 0, last = 0;
+  const make = (y) => ({ x: Math.random() * w, y, size: 2 + Math.random() * 3, speed: 12 + Math.random() * 22, phase: Math.random() * 6.28, alpha: .18 + Math.random() * .27 });
+  const resize = () => {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = w * ratio; canvas.height = h * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    dots = Array.from({ length: Math.min(60, Math.round(w / 22)) }, () => make(Math.random() * h));
+  };
+  const content = document.querySelectorAll('header, main :is(h1,h2,h3,h4,p,li,a,button,.border,input,select,textarea,details,iframe,span), footer :is(p,a,svg)');
+  const measure = () => {
+    busy = [...content].map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.bottom > 0 && r.top < h);
+  };
+  const draw = (now) => {
+    const dt = Math.min((now - last) / 1000, .05);
+    last = now;
+    if (frame++ % 6 === 0) measure();
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#0F766E';
+    dots.forEach((d, i) => {
+      d.y += d.speed * dt;
+      if (d.y > h) dots[i] = make(-5);
+      const x = d.x + Math.sin(now / 1400 + d.phase) * 8;
+      if (busy.some((r) => x > r.left - 8 && x < r.right + 8 && d.y > r.top - 8 && d.y < r.bottom + 8)) return;
+      ctx.globalAlpha = d.alpha;
+      ctx.fillRect(x, d.y, d.size, d.size);
+    });
+    requestAnimationFrame(draw);
+  };
+  addEventListener('resize', resize);
+  addEventListener('scroll', measure, { passive: true });
+  resize();
+  requestAnimationFrame(draw);
 });

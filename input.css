@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* NJIRU theme layer: boxes and controls are 8px, structural dividers stay sharp */
+.border:not(section, header, nav, footer, .rounded-full),
+article, details, button, a.bg-silver,
+input:not([type=radio], [type=checkbox]), select, textarea { border-radius: 8px; }
+a.bg-silver, button.bg-silver, .bg-silver.text-graphite-bg { color: #fff; }
+a.bg-silver:hover, button.bg-silver:hover { background-color: #115E59; border-color: #115E59; color: #fff; }
+nav [data-nav-page].text-ink-primary { color: #0F766E; }
+:focus-visible { outline: 2px solid #0F766E; outline-offset: 2px; }
+/* Drafting grid behind the home hero */
+.drafting-grid {
+  background-image: linear-gradient(#E2E4DF 1px, transparent 1px), linear-gradient(90deg, #E2E4DF 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: linear-gradient(105deg, transparent 30%, #000);
+          mask-image: linear-gradient(105deg, transparent 30%, #000);
+}
