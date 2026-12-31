@@ -473,3 +473,60 @@ document.addEventListener('DOMContentLoaded', () => {
     .site-footer>div:first-of-type{padding-top:1.5rem;padding-bottom:.5rem}.site-footer .pb-8{padding-bottom:1rem}.site-footer .pt-6{padding-top:.75rem}.footer-mark{font-size:clamp(2.5rem,8vw,5rem);font-weight:700;line-height:.8;letter-spacing:.04em;text-align:center;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(94,234,212,.3);padding-bottom:.12em;user-select:none}`;
   document.head.appendChild(style);
 });
+
+// Theme toggle: the logo's diagonal splits light and dark. The choice is remembered.
+(() => {
+  const root = document.documentElement;
+  try { if (localStorage.getItem('njiru-theme') === 'dark') root.classList.add('dark'); } catch (e) {}
+
+  const d = 'html.dark';
+  const on = (names, css) => names.map((n) => `${d} [class~="${n}"]`).join(',') + `{${css}}`;
+  const style = document.createElement('style');
+  style.textContent = `
+    ${d}{background:#0B1220;color-scheme:dark}
+    ${on(['bg-graphite-bg'], 'background-color:#0B1220')}
+    ${on(['bg-graphite-bg/95'], 'background-color:rgba(11,18,32,.95)')}
+    ${on(['bg-graphite-surface'], 'background-color:#111B2E')}
+    ${on(['bg-graphite-elevated'], 'background-color:#18253B')}
+    ${on(['border-graphite-border'], 'border-color:#26374F')}
+    ${d} [class~="divide-graphite-border"]>*{border-color:#26374F}
+    ${on(['text-ink-primary'], 'color:#F3F6F8')}
+    ${on(['text-ink-secondary'], 'color:#C3CEDA')}
+    ${on(['text-ink-muted'], 'color:#8C9BB0')}
+    ${on(['text-silver'], 'color:#2DD4BF')}
+    ${d} nav [data-nav-page].text-ink-primary{color:#2DD4BF}
+    ${d} .bg-silver,${d} input:checked+*{color:#fff!important}
+    ${d} header svg path[stroke]{stroke:#F3F6F8}
+    ${d} header svg line{stroke:#2DD4BF}
+    ${d} .drafting-grid{opacity:.12}
+    ${d} #wa-menu{background:#111B2E;border-color:#26374F}
+    ${d} #wa-menu p{color:#F3F6F8}
+    ${d} #wa-menu a{color:#C3CEDA}
+    ${d} #wa-menu a:hover{background:#18253B;color:#2DD4BF}
+    .theme-toggle{position:relative;width:36px;height:36px;flex:none;overflow:hidden;border:1px solid #0F766E;background:linear-gradient(135deg,#F8F8F6 50%,#0B1220 50%)}
+    .theme-toggle::after{content:"";position:absolute;left:50%;top:-6px;width:3px;height:46px;margin-left:-1.5px;background:#2DD4BF;transform:rotate(-45deg);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+    .theme-toggle:hover,.theme-toggle:focus-visible{box-shadow:0 0 0 3px rgba(15,118,110,.2),0 0 16px rgba(45,212,191,.55)}
+    ${d} .theme-toggle{background:linear-gradient(135deg,#0B1220 50%,#F8F8F6 50%)}
+    ${d} .theme-toggle::after{transform:rotate(135deg)}
+    @media (prefers-reduced-motion:reduce){.theme-toggle::after{transition:none}}`;
+  document.head.appendChild(style);
+
+  const addButton = () => {
+    const menu = document.getElementById('mobile-menu-btn');
+    if (!menu) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'theme-toggle';
+    button.setAttribute('aria-label', 'Dark theme');
+    button.title = 'Switch light or dark';
+    button.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+    button.addEventListener('click', () => {
+      const dark = root.classList.toggle('dark');
+      button.setAttribute('aria-pressed', String(dark));
+      try { localStorage.setItem('njiru-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    });
+    menu.parentElement.insertBefore(button, menu);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addButton);
+  else addButton();
+})();
