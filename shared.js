@@ -1,3 +1,5 @@
+// NJIRU site behaviour. Sections, in order: menu, forms and FAQs, page transitions,
+// scroll reveal, interactive blocks, hero tabs, particles, WhatsApp chat, footer, night mode.
 document.addEventListener('DOMContentLoaded', () => {
   if (window.lucide && typeof window.lucide.createIcons === 'function') {
     window.lucide.createIcons();
@@ -372,12 +374,12 @@ document.addEventListener('DOMContentLoaded', () => {
   requestAnimationFrame(draw);
 });
 
-// wa-menu: the floating WhatsApp button offers ready-made openers
+// WhatsApp chat box. Icons: Font Awesome Free brands (CC BY 4.0, fontawesome.com)
 document.addEventListener('DOMContentLoaded', () => {
   const button = document.querySelector('a.fixed[href^="https://wa.me/"]');
   if (!button) return;
-  const base = 'https://wa.me/254110156986';
-  const options = [
+  const number = '254110156986';
+  const starters = [
     ['Start a new business', 'Hello NJIRU, I am starting a business and need help setting it up.'],
     ['Get a website or online shop', 'Hello NJIRU, I need a website or online shop for my business.'],
     ['Accept M-Pesa payments', 'Hello NJIRU, I want M-Pesa checkout for my business.'],
@@ -386,60 +388,64 @@ document.addEventListener('DOMContentLoaded', () => {
     ['Something else', 'Hello NJIRU, I have a question.']
   ];
 
-  const menu = document.createElement('nav');
-  menu.id = 'wa-menu';
-  menu.hidden = true;
-  menu.setAttribute('aria-label', 'WhatsApp topics');
-  menu.innerHTML = '<p>How can we help?</p>' + options.map(([label, text]) =>
-    `<a href="${base}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener noreferrer">${label}</a>`).join('');
-  document.body.appendChild(menu);
+  const panel = document.createElement('nav');
+  panel.id = 'wa-menu';
+  panel.hidden = true;
+  panel.setAttribute('aria-label', 'WhatsApp chat');
+  panel.innerHTML = '<p>Ask us on WhatsApp</p><div class="wa-chips"></div>' +
+    '<textarea id="wa-text" rows="3" maxlength="600" aria-label="Your question" placeholder="Type your question"></textarea>' +
+    '<button type="button" class="wa-send">Continue to WhatsApp</button><small role="status">Press send in WhatsApp to deliver it.</small>';
+  document.body.appendChild(panel);
+  const input = panel.querySelector('textarea');
+  const status = panel.querySelector('small');
+
+  starters.forEach(([label, text]) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.textContent = label;
+    chip.addEventListener('click', () => { input.value = text; input.focus(); });
+    panel.querySelector('.wa-chips').appendChild(chip);
+  });
+
+  panel.querySelector('.wa-send').addEventListener('click', () => {
+    const text = input.value.trim();
+    if (!text) { status.textContent = 'Please type your question first.'; input.focus(); return; }
+    window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    status.textContent = 'Press send in WhatsApp to deliver it.';
+  });
+
+  const toggle = (open) => {
+    panel.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+  };
+  button.innerHTML = '<svg viewBox="0 0 448 512" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>';
+  button.classList.add('wa-fab');
+  button.setAttribute('aria-controls', 'wa-menu');
+  button.setAttribute('aria-expanded', 'false');
+  button.addEventListener('click', (e) => { e.preventDefault(); toggle(panel.hidden); });
+  document.addEventListener('click', (e) => { if (!panel.contains(e.target) && !button.contains(e.target)) toggle(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { toggle(false); button.focus(); } });
 
   const style = document.createElement('style');
   style.textContent = `
-    #wa-menu{position:fixed;right:1.25rem;bottom:5rem;z-index:41;width:16rem;max-width:calc(100vw - 2.5rem);max-height:calc(100dvh - 7rem);overflow:auto;background:#fff;border:1px solid #E2E4DF;border-radius:8px;box-shadow:0 12px 32px rgba(17,24,39,.14);padding:.5rem}
+    a.wa-fab,html.dark a.wa-fab{width:3.5rem;height:3.5rem;border-radius:50%!important;border:0;background:#25D366;color:#fff;transition:box-shadow .25s}
+    a.wa-fab:hover,a.wa-fab:focus-visible,a.wa-fab[aria-expanded=true]{background:#1EBE5A;box-shadow:0 0 0 4px rgba(37,211,102,.25),0 0 22px 6px rgba(37,211,102,.55)}
+    #wa-menu{position:fixed;right:1.25rem;bottom:5.5rem;z-index:41;width:19rem;max-width:calc(100vw - 2.5rem);max-height:calc(100dvh - 7rem);overflow:auto;background:#fff;border:1px solid #E2E4DF;border-radius:8px;box-shadow:0 12px 32px rgba(17,24,39,.14);padding:.75rem}
     #wa-menu[hidden]{display:none}
-    #wa-menu p{padding:.5rem .75rem;font-size:13px;font-weight:600;color:#111827}
-    #wa-menu a{display:block;padding:.6rem .75rem;border-radius:8px;font-size:13px;color:#374151}
-    #wa-menu a:hover,#wa-menu a:focus-visible,#wa-menu a:active{background:#F1F2EF;color:#0F766E;box-shadow:inset 3px 0 0 #0F766E}
-    .wa-glow{transition:box-shadow .25s,border-color .25s}
-    .wa-glow:hover,.wa-glow:focus-visible,.wa-glow:active,.wa-glow[aria-expanded=true]{border-color:#0F766E;box-shadow:0 0 0 4px rgba(15,118,110,.18),0 0 22px 6px rgba(15,118,110,.45)}`;
+    #wa-menu p{padding:0 0 .5rem;font-size:13px;font-weight:600;color:#111827}
+    #wa-menu .wa-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.6rem}
+    #wa-menu .wa-chips button{font-size:12px;padding:.3rem .6rem;border:1px solid #E2E4DF;border-radius:999px;color:#374151}
+    #wa-menu textarea{width:100%;padding:.6rem;font-size:16px;border:1px solid #E2E4DF;border-radius:8px;background:#F8F8F6;color:#111827;resize:none}
+    #wa-menu .wa-send{width:100%;margin:.5rem 0 .35rem;padding:.65rem;border-radius:8px;background:#25D366;color:#06351A;font-size:13px;font-weight:700}
+    #wa-menu small{display:block;font-size:11px;color:#6B7280}
+    html.dark #wa-menu{background:#111B2E;border-color:#26374F}
+    html.dark #wa-menu p{color:#F3F6F8}
+    html.dark #wa-menu .wa-chips button{border-color:#26374F;color:#C3CEDA}
+    html.dark #wa-menu textarea{background:#0B1220;border-color:#26374F;color:#F3F6F8}`;
   document.head.appendChild(style);
-
-  const toggle = (open) => {
-    menu.hidden = !open;
-    button.setAttribute('aria-expanded', String(open));
-  };
-  button.classList.add('wa-glow');
-  button.setAttribute('aria-controls', 'wa-menu');
-  button.setAttribute('aria-expanded', 'false');
-  button.addEventListener('click', (e) => { e.preventDefault(); toggle(menu.hidden); });
-  menu.addEventListener('click', (e) => { if (e.target.closest('a')) toggle(false); });
-  document.addEventListener('click', (e) => { if (!menu.contains(e.target) && !button.contains(e.target)) toggle(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { toggle(false); button.focus(); } });
 });
 
-// Footer social icons (Font Awesome Free brand icons, CC BY 4.0, fontawesome.com)
-document.addEventListener('DOMContentLoaded', () => {
-  const nav = document.querySelector('footer nav');
-  if (!nav) return;
-  const whatsapp = nav.querySelector('a[href^="https://wa.me/"]');
-  [['LinkedIn', 'https://www.linkedin.com/company/njiru-ke/', '<svg viewBox="0 0 448 512" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg>'],
-   ['Facebook', 'https://www.facebook.com/share/1CoiTC2uhk/', '<svg viewBox="0 0 320 512" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></svg>']].forEach(([name, url, svg]) => {
-    nav.querySelectorAll('a[href="' + url + '"]').forEach((old) => old.remove());
-    const a = document.createElement('a');
-    a.href = url;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.title = 'NJIRU on ' + name;
-    a.setAttribute('aria-label', 'NJIRU on ' + name);
-    a.className = 'inline-flex items-center justify-center w-7 h-7 border border-graphite-border bg-graphite-surface text-silver wa-glow';
-    a.style.borderRadius = '8px';
-    a.innerHTML = svg;
-    nav.insertBefore(a, whatsapp);
-  });
-});
-
-// Signature footer: deep pine, drafting grid and a large wordmark
+// Footer: call to action, social icons and wordmark
 document.addEventListener('DOMContentLoaded', () => {
   const footer = document.querySelector('footer');
   if (!footer) return;
@@ -453,6 +459,27 @@ document.addEventListener('DOMContentLoaded', () => {
     cta.textContent = 'Start a Project →';
     brand.parentElement.appendChild(cta);
   }
+
+  const nav = footer.querySelector('nav');
+  if (nav) {
+    const whatsapp = nav.querySelector('a[href^="https://wa.me/"]');
+    if (whatsapp) whatsapp.innerHTML = '<svg viewBox="0 0 448 512" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>';
+    nav.querySelectorAll('a[href*="linkedin.com"], a[href*="facebook.com"]').forEach((old) => old.remove());
+    [['LinkedIn', 'https://www.linkedin.com/company/njiru-ke/', '<svg viewBox="0 0 448 512" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg>'],
+     ['Facebook', 'https://www.facebook.com/share/1CoiTC2uhk/', '<svg viewBox="0 0 320 512" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></svg>']].forEach(([name, url, icon]) => {
+      const a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.title = `NJIRU on ${name}`;
+      a.setAttribute('aria-label', a.title);
+      a.className = 'social inline-flex items-center justify-center w-7 h-7 border border-graphite-border bg-graphite-surface text-silver';
+      a.style.borderRadius = '8px';
+      a.innerHTML = icon;
+      nav.insertBefore(a, whatsapp);
+    });
+  }
+
   const mark = document.createElement('div');
   mark.className = 'footer-mark';
   mark.setAttribute('aria-hidden', 'true');
@@ -466,11 +493,15 @@ document.addEventListener('DOMContentLoaded', () => {
     .site-footer a:hover{color:#5EEAD4}
     .site-footer svg path[stroke]{stroke:#fff}
     .site-footer svg line{stroke:#5EEAD4}
+    .site-footer>div:first-of-type{padding-top:1.5rem;padding-bottom:.5rem}
+    .site-footer .pb-8{padding-bottom:1rem}
+    .site-footer .pt-6{padding-top:.75rem}
     .site-footer .border-b{border-color:rgba(94,234,212,.22)}
     .site-footer nav a.border{background:rgba(255,255,255,.06);border-color:rgba(94,234,212,.35);color:#5EEAD4}
+    .site-footer nav a.social:hover{box-shadow:0 0 0 4px rgba(94,234,212,.18),0 0 22px 6px rgba(94,234,212,.35)}
     .site-footer .footer-cta{display:inline-block;margin-top:1rem;padding:.7rem 1.2rem;border-radius:8px;background:#5EEAD4;color:#062F2C;font-size:13px;font-weight:600}
     .site-footer .footer-cta:hover{color:#062F2C;box-shadow:0 0 22px rgba(94,234,212,.55)}
-    .site-footer>div:first-of-type{padding-top:1.5rem;padding-bottom:.5rem}.site-footer .pb-8{padding-bottom:1rem}.site-footer .pt-6{padding-top:.75rem}.footer-mark{font-size:clamp(2.5rem,8vw,5rem);font-weight:700;line-height:.8;letter-spacing:.04em;text-align:center;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(94,234,212,.3);padding-bottom:.12em;user-select:none}`;
+    .footer-mark{font-size:clamp(2.5rem,8vw,5rem);font-weight:700;line-height:.8;letter-spacing:.04em;text-align:center;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(94,234,212,.3);padding-bottom:.12em;user-select:none}`;
   document.head.appendChild(style);
 });
 
@@ -499,16 +530,13 @@ document.addEventListener('DOMContentLoaded', () => {
     ${d} header svg path[stroke]{stroke:#F3F6F8}
     ${d} header svg line{stroke:#2DD4BF}
     ${d} .drafting-grid{opacity:.12}
-    ${d} #wa-menu{background:#111B2E;border-color:#26374F}
-    ${d} #wa-menu p{color:#F3F6F8}
-    ${d} #wa-menu a{color:#C3CEDA}
-    ${d} #wa-menu a:hover{background:#18253B;color:#2DD4BF}
-    .theme-toggle{position:relative;width:36px;height:36px;flex:none;overflow:hidden;border:1px solid #0F766E;background:linear-gradient(135deg,#F8F8F6 50%,#0B1220 50%)}
-    .theme-toggle::after{content:"";position:absolute;left:50%;top:-6px;width:3px;height:46px;margin-left:-1.5px;background:#2DD4BF;transform:rotate(-45deg);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+    .theme-toggle{flex:none;height:36px;padding:0 10px;display:inline-flex;align-items:center;gap:8px;border:1px solid #0F766E}
+    .theme-toggle::before{content:"";width:18px;height:18px;border:1px solid #0F766E;border-radius:4px;background:linear-gradient(to top right,#0B1220 44%,#2DD4BF 44% 56%,#F8F8F6 56%);transition:transform .45s}
+    .theme-toggle::after{content:"Night mode";white-space:nowrap;font:500 12px 'IBM Plex Mono',monospace;color:#111827}
     .theme-toggle:hover,.theme-toggle:focus-visible{box-shadow:0 0 0 3px rgba(15,118,110,.2),0 0 16px rgba(45,212,191,.55)}
-    ${d} .theme-toggle{background:linear-gradient(135deg,#0B1220 50%,#F8F8F6 50%)}
-    ${d} .theme-toggle::after{transform:rotate(135deg)}
-    @media (prefers-reduced-motion:reduce){.theme-toggle::after{transition:none}}`;
+    ${d} .theme-toggle::after{content:"Day mode";color:#F3F6F8}
+    ${d} .theme-toggle::before{transform:rotate(180deg)}
+    @media (prefers-reduced-motion:reduce){.theme-toggle::before{transition:none}}`;
   document.head.appendChild(style);
 
   const addButton = () => {
@@ -530,63 +558,3 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addButton);
   else addButton();
 })();
-
-// night-label: show the name on the toggle
-(() => {
-  const s = document.createElement('style');
-  s.textContent = `
-    html .theme-toggle,html.dark .theme-toggle{width:auto;padding:0 10px;display:inline-flex;align-items:center;gap:8px;overflow:visible;background:transparent}
-    .theme-toggle::before{content:"";width:18px;height:18px;border:1px solid #0F766E;border-radius:4px;background:linear-gradient(to top right,#0B1220 44%,#2DD4BF 44% 56%,#F8F8F6 56%);transition:transform .45s}
-    html .theme-toggle::after,html.dark .theme-toggle::after{content:"Night mode";position:static;width:auto;height:auto;margin:0;background:none;transform:none;white-space:nowrap;font:500 12px 'IBM Plex Mono',monospace;color:#111827}
-    html.dark .theme-toggle::after{content:"Day mode";color:#F3F6F8}
-    html.dark .theme-toggle::before{transform:rotate(180deg)}`;
-  document.head.appendChild(s);
-})();
-
-// wa-chat: type a question, then send it in WhatsApp (icon: Font Awesome Free, CC BY 4.0)
-document.addEventListener('DOMContentLoaded', () => {
-  const button = document.querySelector('a.fixed[href^="https://wa.me/"]');
-  const panel = document.getElementById('wa-menu');
-  if (!button || !panel) return;
-  button.innerHTML = '<svg viewBox="0 0 448 512" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>';
-  button.classList.add('wa-fab');
-  const small = document.querySelector('footer nav a[href^="https://wa.me/"]');
-  if (small) small.innerHTML = '<svg viewBox="0 0 448 512" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>';
-
-  const starters = [...panel.querySelectorAll('a')].map((a) => [a.textContent, new URL(a.href).searchParams.get('text')]);
-  panel.setAttribute('aria-label', 'WhatsApp chat');
-  panel.innerHTML = '<p>Ask us on WhatsApp</p><div class="wa-chips"></div>' +
-    '<textarea id="wa-text" rows="3" maxlength="600" aria-label="Your question" placeholder="Type your question"></textarea>' +
-    '<button type="button" class="wa-send">Continue to WhatsApp</button><small role="status">Press send in WhatsApp to deliver it.</small>';
-  const input = panel.querySelector('textarea');
-  const status = panel.querySelector('small');
-  starters.forEach(([label, text]) => {
-    const chip = document.createElement('button');
-    chip.type = 'button';
-    chip.textContent = label;
-    chip.addEventListener('click', () => { input.value = text; input.focus(); });
-    panel.querySelector('.wa-chips').appendChild(chip);
-  });
-  const send = () => {
-    const text = input.value.trim();
-    if (!text) { status.textContent = 'Please type your question first.'; input.focus(); return; }
-    window.open('https://wa.me/254110156986?text=' + encodeURIComponent(text), '_blank', 'noopener');
-    status.textContent = 'Press send in WhatsApp to deliver it.';
-  };
-  panel.querySelector('.wa-send').addEventListener('click', send);
-
-  const style = document.createElement('style');
-  style.textContent = `
-    a.wa-fab,html.dark a.wa-fab{width:3.5rem;height:3.5rem;border-radius:50%!important;border:0;background:#25D366;color:#fff}
-    a.wa-fab:hover,a.wa-fab:focus-visible,a.wa-fab[aria-expanded=true]{background:#1EBE5A;box-shadow:0 0 0 4px rgba(37,211,102,.25),0 0 22px 6px rgba(37,211,102,.55)}
-    #wa-menu{width:19rem;bottom:5.5rem;padding:.75rem}
-    #wa-menu p{padding:0 0 .5rem}
-    #wa-menu .wa-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.6rem}
-    #wa-menu .wa-chips button{font-size:12px;padding:.3rem .6rem;border:1px solid #E2E4DF;border-radius:999px;color:#374151}
-    #wa-menu textarea{width:100%;padding:.6rem;font-size:16px;border:1px solid #E2E4DF;border-radius:8px;background:#F8F8F6;color:#111827;resize:none}
-    #wa-menu .wa-send{width:100%;margin:.5rem 0 .35rem;padding:.65rem;border-radius:8px;background:#25D366;color:#06351A;font-size:13px;font-weight:700}
-    #wa-menu small{display:block;font-size:11px;color:#6B7280}
-    html.dark #wa-menu .wa-chips button{border-color:#26374F;color:#C3CEDA}
-    html.dark #wa-menu textarea{background:#0B1220;border-color:#26374F;color:#F3F6F8}`;
-  document.head.appendChild(style);
-});
