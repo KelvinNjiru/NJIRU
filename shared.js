@@ -517,8 +517,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'theme-toggle';
-    button.setAttribute('aria-label', 'Dark theme');
-    button.title = 'Switch light or dark';
+    button.setAttribute('aria-label', 'Night mode');
+    button.title = 'Night mode: on or off';
     button.setAttribute('aria-pressed', String(root.classList.contains('dark')));
     button.addEventListener('click', () => {
       const dark = root.classList.toggle('dark');
