@@ -530,3 +530,15 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addButton);
   else addButton();
 })();
+
+// night-label: show the name on the toggle
+(() => {
+  const s = document.createElement('style');
+  s.textContent = `
+    html .theme-toggle,html.dark .theme-toggle{width:auto;padding:0 10px;display:inline-flex;align-items:center;gap:8px;overflow:visible;background:transparent}
+    .theme-toggle::before{content:"";width:18px;height:18px;border:1px solid #0F766E;border-radius:4px;background:linear-gradient(to top right,#0B1220 44%,#2DD4BF 44% 56%,#F8F8F6 56%);transition:transform .45s}
+    html .theme-toggle::after,html.dark .theme-toggle::after{content:"Night mode";position:static;width:auto;height:auto;margin:0;background:none;transform:none;white-space:nowrap;font:500 12px 'IBM Plex Mono',monospace;color:#111827}
+    html.dark .theme-toggle::after{content:"Day mode";color:#F3F6F8}
+    html.dark .theme-toggle::before{transform:rotate(180deg)}`;
+  document.head.appendChild(s);
+})();
