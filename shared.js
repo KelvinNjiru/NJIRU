@@ -542,3 +542,51 @@ document.addEventListener('DOMContentLoaded', () => {
     html.dark .theme-toggle::before{transform:rotate(180deg)}`;
   document.head.appendChild(s);
 })();
+
+// wa-chat: type a question, then send it in WhatsApp (icon: Font Awesome Free, CC BY 4.0)
+document.addEventListener('DOMContentLoaded', () => {
+  const button = document.querySelector('a.fixed[href^="https://wa.me/"]');
+  const panel = document.getElementById('wa-menu');
+  if (!button || !panel) return;
+  button.innerHTML = '<svg viewBox="0 0 448 512" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>';
+  button.classList.add('wa-fab');
+  const small = document.querySelector('footer nav a[href^="https://wa.me/"]');
+  if (small) small.innerHTML = '<svg viewBox="0 0 448 512" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>';
+
+  const starters = [...panel.querySelectorAll('a')].map((a) => [a.textContent, new URL(a.href).searchParams.get('text')]);
+  panel.setAttribute('aria-label', 'WhatsApp chat');
+  panel.innerHTML = '<p>Ask us on WhatsApp</p><div class="wa-chips"></div>' +
+    '<textarea id="wa-text" rows="3" maxlength="600" aria-label="Your question" placeholder="Type your question"></textarea>' +
+    '<button type="button" class="wa-send">Continue to WhatsApp</button><small role="status">Press send in WhatsApp to deliver it.</small>';
+  const input = panel.querySelector('textarea');
+  const status = panel.querySelector('small');
+  starters.forEach(([label, text]) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.textContent = label;
+    chip.addEventListener('click', () => { input.value = text; input.focus(); });
+    panel.querySelector('.wa-chips').appendChild(chip);
+  });
+  const send = () => {
+    const text = input.value.trim();
+    if (!text) { status.textContent = 'Please type your question first.'; input.focus(); return; }
+    window.open('https://wa.me/254110156986?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    status.textContent = 'Press send in WhatsApp to deliver it.';
+  };
+  panel.querySelector('.wa-send').addEventListener('click', send);
+
+  const style = document.createElement('style');
+  style.textContent = `
+    a.wa-fab,html.dark a.wa-fab{width:3.5rem;height:3.5rem;border-radius:50%!important;border:0;background:#25D366;color:#fff}
+    a.wa-fab:hover,a.wa-fab:focus-visible,a.wa-fab[aria-expanded=true]{background:#1EBE5A;box-shadow:0 0 0 4px rgba(37,211,102,.25),0 0 22px 6px rgba(37,211,102,.55)}
+    #wa-menu{width:19rem;bottom:5.5rem;padding:.75rem}
+    #wa-menu p{padding:0 0 .5rem}
+    #wa-menu .wa-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.6rem}
+    #wa-menu .wa-chips button{font-size:12px;padding:.3rem .6rem;border:1px solid #E2E4DF;border-radius:999px;color:#374151}
+    #wa-menu textarea{width:100%;padding:.6rem;font-size:16px;border:1px solid #E2E4DF;border-radius:8px;background:#F8F8F6;color:#111827;resize:none}
+    #wa-menu .wa-send{width:100%;margin:.5rem 0 .35rem;padding:.65rem;border-radius:8px;background:#25D366;color:#06351A;font-size:13px;font-weight:700}
+    #wa-menu small{display:block;font-size:11px;color:#6B7280}
+    html.dark #wa-menu .wa-chips button{border-color:#26374F;color:#C3CEDA}
+    html.dark #wa-menu textarea{background:#0B1220;border-color:#26374F;color:#F3F6F8}`;
+  document.head.appendChild(style);
+});
