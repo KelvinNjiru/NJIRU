@@ -1,7 +1,8 @@
 # NJIRU: Business, connected.
 
 **One technical partner in Nairobi to set up, connect and run your business.**
-*Find us here: njiru.co.ke.*
+Find us here: [njiru.co.ke](https://njiru.co.ke).
+
 
 NJIRU builds business websites, integrates M-Pesa Daraja payments, sets up office networks and Wi-Fi, and automates work with Python and cloud systems. Registration, tax, internet and hardware needs are coordinated with third-party partners, and their costs are listed separately from our fees.
 
