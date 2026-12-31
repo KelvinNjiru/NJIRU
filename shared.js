@@ -32,17 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const mail = (subject, body) => `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-  const sendLeadToSheet = (payload) => {
-    if (!LEAD_WEB_APP_URL) return;
-    fetch(LEAD_WEB_APP_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      keepalive: true,
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    }).catch(() => {});
-  };
-
   document.querySelectorAll('.faq-trigger').forEach((btn) => btn.addEventListener('click', () => {
     const open = btn.getAttribute('aria-expanded') !== 'true';
     btn.setAttribute('aria-expanded', String(open));
@@ -111,18 +100,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    const sendCurrentLead = () => {
-      const { statusLabel, pathway, name, phone, context } = getFormValues();
-      sendLeadToSheet({
-        venture: 'NJIRU',
-        name,
-        whatsapp: phone,
-        selection: pathway,
-        details: context || "I'd like to discuss how NJIRU can help with this.",
-        location: statusLabel
-      });
-    };
-
     // Service buttons arrive as contact.html?path=CONNECT
     const wanted = new URLSearchParams(location.search).get('path');
     if (wanted && $('contact-pathway')) {
@@ -144,8 +121,28 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    if ($('wa-inquiry-btn')) $('wa-inquiry-btn').addEventListener('click', sendCurrentLead);
-    if ($('email-inquiry-btn')) $('email-inquiry-btn').addEventListener('click', sendCurrentLead);
+    // Only an enquiry the visitor chooses to send is saved to the sheet
+    const sendBtn = $('send-request-btn');
+    if (sendBtn) sendBtn.addEventListener('click', async () => {
+      const { statusLabel, pathway, name, phone, context } = getFormValues();
+      const say = (message) => { $('send-status').textContent = message; };
+      const digits = phone.replace(/\D/g, '');
+      if (!name || digits.length < 9 || digits.length > 15) return say('Please enter your name and a phone number we can reach you on.');
+      sendBtn.disabled = true;
+      say('Sending...');
+      try {
+        const res = await fetch(LEAD_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ venture: 'NJIRU', name, whatsapp: phone, selection: pathway, details: context, location: statusLabel })
+        });
+        if ((await res.json()).status !== 'ok') throw new Error('not saved');
+        say('Request received. We will contact you on the number you gave.');
+      } catch (err) {
+        say('We could not confirm that it sent. Please use WhatsApp or email below.');
+      }
+      sendBtn.disabled = false;
+    });
 
     contact.addEventListener('input', update);
     contact.addEventListener('change', update);
