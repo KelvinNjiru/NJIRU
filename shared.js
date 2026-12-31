@@ -559,7 +559,7 @@ document.addEventListener('DOMContentLoaded', () => {
   else addButton();
 })();
 
-// Pricing link in every menu, and a hanging "Need help?" tag over the WhatsApp button
+// A hanging "Need help?" tag over the WhatsApp button
 document.addEventListener('DOMContentLoaded', () => {
   const button = document.querySelector('a.wa-fab');
   if (!button) return;

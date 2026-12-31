@@ -23,6 +23,7 @@ Static HTML, JavaScript and Tailwind CSS v3, hosted on GitHub Pages.
 | --- | --- |
 | `index.html` | Home |
 | `services.html` | Services |
+| `pricing.html` | Packages and starting prices |
 | `deliver.html` | How we deliver |
 | `team.html` | Team and partners |
 | `internships.html` | Internship plans and interest form |

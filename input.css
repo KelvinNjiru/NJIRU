@@ -17,3 +17,4 @@ nav [data-nav-page].text-ink-primary { color: #0F766E; }
   -webkit-mask-image: linear-gradient(105deg, transparent 30%, #000);
           mask-image: linear-gradient(105deg, transparent 30%, #000);
 }
+.hero-tab[aria-pressed="true"] { background: #0F766E; border-color: #0F766E; color: #fff; }
