@@ -438,3 +438,38 @@ document.addEventListener('DOMContentLoaded', () => {
     nav.insertBefore(a, whatsapp);
   });
 });
+
+// Signature footer: deep pine, drafting grid and a large wordmark
+document.addEventListener('DOMContentLoaded', () => {
+  const footer = document.querySelector('footer');
+  if (!footer) return;
+  footer.classList.add('site-footer');
+
+  const brand = footer.querySelector('a[href="index.html"]');
+  if (brand) {
+    const cta = document.createElement('a');
+    cta.href = 'contact.html';
+    cta.className = 'footer-cta';
+    cta.textContent = 'Start a Project →';
+    brand.parentElement.appendChild(cta);
+  }
+  const mark = document.createElement('div');
+  mark.className = 'footer-mark';
+  mark.setAttribute('aria-hidden', 'true');
+  mark.textContent = 'NJIRU';
+  footer.appendChild(mark);
+
+  const style = document.createElement('style');
+  style.textContent = `
+    footer.site-footer{overflow:hidden;border-top:4px solid #2DD4BF;background:linear-gradient(rgba(94,234,212,.07) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(94,234,212,.07) 1px,transparent 1px) 0 0/40px 40px,#062F2C}
+    .site-footer :is(p,a,span){color:#CFE8E4}
+    .site-footer a:hover{color:#5EEAD4}
+    .site-footer svg path[stroke]{stroke:#fff}
+    .site-footer svg line{stroke:#5EEAD4}
+    .site-footer .border-b{border-color:rgba(94,234,212,.22)}
+    .site-footer nav a.border{background:rgba(255,255,255,.06);border-color:rgba(94,234,212,.35);color:#5EEAD4}
+    .site-footer .footer-cta{display:inline-block;margin-top:1rem;padding:.7rem 1.2rem;border-radius:8px;background:#5EEAD4;color:#062F2C;font-size:13px;font-weight:600}
+    .site-footer .footer-cta:hover{color:#062F2C;box-shadow:0 0 22px rgba(94,234,212,.55)}
+    .site-footer>div:first-of-type{padding-top:1.5rem;padding-bottom:.5rem}.site-footer .pb-8{padding-bottom:1rem}.site-footer .pt-6{padding-top:.75rem}.footer-mark{font-size:clamp(2.5rem,8vw,5rem);font-weight:700;line-height:.8;letter-spacing:.04em;text-align:center;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(94,234,212,.3);padding-bottom:.12em;user-select:none}`;
+  document.head.appendChild(style);
+});
