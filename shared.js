@@ -582,3 +582,23 @@ document.addEventListener('DOMContentLoaded', () => {
   document.head.appendChild(style);
 });
 
+
+// plan-prefill: "Ask about" on the pricing page fills in the contact form
+document.addEventListener('DOMContentLoaded', () => {
+  const plans = {
+    starter: ['Specific Service', 'I am interested in the Starter website package (from KES 15,000).'],
+    business: ['CONNECT', 'I am interested in the Business website package (from KES 35,000).'],
+    shop: ['CONNECT', 'I am interested in the Shop package with M-Pesa checkout (from KES 70,000).'],
+    custom: ['SCALE', 'I would like a quote for a Custom project.']
+  };
+  const plan = plans[new URLSearchParams(location.search).get('plan')];
+  const box = document.getElementById('contact-context');
+  if (!plan || !box) return;
+  const list = document.getElementById('contact-pathway');
+  const option = list && [...list.options].find((o) => o.value.startsWith(plan[0]));
+  if (option) list.value = option.value;
+  box.value = plan[1];
+  box.dispatchEvent(new Event('input', { bubbles: true }));
+  document.getElementById('contact-form').scrollIntoView();
+  document.getElementById('contact-name').focus({ preventScroll: true });
+});
