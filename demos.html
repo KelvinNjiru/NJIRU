@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=10" />
-  <script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     html { background:#F8F8F6; color-scheme:light; }
     main, footer { animation: page-in .55s cubic-bezier(.22,1,.36,1) both; transition: opacity .2s ease; }
@@ -29,15 +29,6 @@
       main, footer, .frame-animating { animation:none; transition:none; opacity:1; transform:none; }
     }
   </style>
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="NJIRU" />
-  <meta property="og:title" content="Demos — NJIRU" />
-  <meta property="og:description" content="Sample clinic, school and shop websites you can try." />
-  <meta property="og:url" content="https://njiru.co.ke/demos" />
-  <meta property="og:image" content="https://njiru.co.ke/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body class="bg-graphite-bg text-ink-primary font-sans antialiased flex flex-col min-h-screen selection:bg-silver selection:text-graphite-bg overflow-x-hidden">
 
@@ -396,7 +387,7 @@
     <i data-lucide="message-circle" class="w-5 h-5 text-silver"></i>
   </a>
 
-  <script src="shared.js?v=10"></script>
+  <script src="shared.js"></script>
   <script>
     // Desktop / Mobile Viewport Preview Switcher
     document.querySelectorAll('.viewport-btn').forEach((btn) => {

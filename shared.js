@@ -428,9 +428,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const style = document.createElement('style');
   style.textContent = `
-    a.wa-fab,html.dark a.wa-fab{width:3.5rem;height:3.5rem;border-radius:50%!important;border:0;background:#25D366;color:#fff;transition:box-shadow .25s}
-    a.wa-fab:hover,a.wa-fab:focus-visible,a.wa-fab[aria-expanded=true]{background:#1EBE5A;box-shadow:0 0 0 4px rgba(37,211,102,.25),0 0 22px 6px rgba(37,211,102,.55)}
-    #wa-menu{position:fixed;right:1.25rem;bottom:5.5rem;z-index:41;width:19rem;max-width:calc(100vw - 2.5rem);max-height:calc(100dvh - 7rem);overflow:auto;background:#fff;border:1px solid #E2E4DF;border-radius:8px;box-shadow:0 12px 32px rgba(17,24,39,.14);padding:.75rem}
+    a.wa-fab,html.dark a.wa-fab{bottom:2.75rem;right:1.9rem;width:3.5rem;height:3.5rem;border-radius:50%!important;border:0;background:#25D366;color:#fff;transform-origin:50% -70px;animation:wa-swing 3s ease-in-out infinite,wa-glow 1.6s ease-in-out infinite}
+    a.wa-fab:hover,a.wa-fab:focus-visible,a.wa-fab[aria-expanded=true]{background:#1EBE5A;animation-play-state:paused}
+    a.wa-fab::before{content:"";position:absolute;bottom:100%;left:calc(50% - 5px);width:10px;height:70px;pointer-events:none;background:radial-gradient(circle at 5px 5px,#128C4A 5px,transparent 5.5px),linear-gradient(#128C4A,#128C4A) center/2px 100% no-repeat}
+    a.wa-fab::after{content:"Need help?";position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#0B5C30;border:1px solid #25D366;border-radius:999px;padding:2px 8px;font:600 12px/1.3 system-ui,sans-serif}
+    @keyframes wa-swing{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
+    @keyframes wa-glow{0%,100%{box-shadow:0 0 8px 2px rgba(37,211,102,.7)}50%{box-shadow:0 0 24px 10px rgba(37,211,102,.8)}}
+    @media (prefers-reduced-motion:reduce){a.wa-fab,html.dark a.wa-fab{animation:none;box-shadow:0 0 18px 6px rgba(37,211,102,.75)}}
+    #wa-menu{position:fixed;right:1.25rem;bottom:7rem;z-index:41;width:19rem;max-width:calc(100vw - 2.5rem);max-height:calc(100dvh - 8rem);overflow:auto;background:#fff;border:1px solid #E2E4DF;border-radius:8px;box-shadow:0 12px 32px rgba(17,24,39,.14);padding:.75rem}
     #wa-menu[hidden]{display:none}
     #wa-menu p{padding:0 0 .5rem;font-size:13px;font-weight:600;color:#111827}
     #wa-menu .wa-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.6rem}
