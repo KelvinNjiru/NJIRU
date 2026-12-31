@@ -558,3 +558,34 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addButton);
   else addButton();
 })();
+
+// Pricing link in every menu, and a hanging "Need help?" tag over the WhatsApp button
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('header nav a[href="services.html"], footer nav a[href="services.html"]').forEach((link) => {
+    const price = link.cloneNode(true);
+    price.href = 'pricing.html';
+    price.textContent = 'Pricing';
+    price.setAttribute('data-nav-page', 'pricing.html');
+    link.after(price);
+  });
+
+  const button = document.querySelector('a.wa-fab');
+  if (!button) return;
+  const tag = document.createElement('button');
+  tag.type = 'button';
+  tag.className = 'help-tag';
+  tag.textContent = 'Need help?';
+  document.body.appendChild(tag);
+  tag.addEventListener('click', (e) => { e.stopPropagation(); button.click(); });
+
+  const style = document.createElement('style');
+  style.textContent = `
+    .help-tag{position:fixed;right:.75rem;bottom:6.4rem;z-index:40;padding:.45rem .75rem;border-radius:8px;background:#fff;border:2px solid #25D366;color:#111827;font-size:13px;font-weight:700;box-shadow:0 0 16px rgba(37,211,102,.55);transform-origin:50% -18px;animation:swing 2.8s ease-in-out infinite}
+    .help-tag::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:18px;background:#25D366}
+    a.wa-fab[aria-expanded=true]~.help-tag{display:none}
+    a.wa-fab{animation:glow 2s ease-in-out infinite}
+    @keyframes swing{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+    @keyframes glow{0%,100%{box-shadow:0 0 8px 2px rgba(37,211,102,.45)}50%{box-shadow:0 0 24px 9px rgba(37,211,102,.7)}}
+    @media (prefers-reduced-motion:reduce){.help-tag,a.wa-fab{animation:none;box-shadow:0 0 16px 4px rgba(37,211,102,.55)}}`;
+  document.head.appendChild(style);
+});
