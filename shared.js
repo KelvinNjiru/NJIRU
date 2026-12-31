@@ -589,3 +589,19 @@ document.addEventListener('DOMContentLoaded', () => {
     @media (prefers-reduced-motion:reduce){.help-tag,a.wa-fab{animation:none;box-shadow:0 0 16px 4px rgba(37,211,102,.55)}}`;
   document.head.appendChild(style);
 });
+
+// pricing-menu-fix: make sure every menu has a Pricing link
+(() => {
+  const add = () => document.querySelectorAll('header nav, footer nav').forEach((nav) => {
+    if (nav.querySelector('a[href="pricing.html"]')) return;
+    const services = nav.querySelector('a[href^="services.html"]');
+    if (!services) return;
+    const link = services.cloneNode(true);
+    link.setAttribute('href', 'pricing.html');
+    link.setAttribute('data-nav-page', 'pricing.html');
+    link.textContent = 'Pricing';
+    services.after(link);
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add);
+  else add();
+})();
