@@ -371,3 +371,70 @@ document.addEventListener('DOMContentLoaded', () => {
   resize();
   requestAnimationFrame(draw);
 });
+
+// wa-menu: the floating WhatsApp button offers ready-made openers
+document.addEventListener('DOMContentLoaded', () => {
+  const button = document.querySelector('a.fixed[href^="https://wa.me/"]');
+  if (!button) return;
+  const base = 'https://wa.me/254110156986';
+  const options = [
+    ['Start a new business', 'Hello NJIRU, I am starting a business and need help setting it up.'],
+    ['Get a website or online shop', 'Hello NJIRU, I need a website or online shop for my business.'],
+    ['Accept M-Pesa payments', 'Hello NJIRU, I want M-Pesa checkout for my business.'],
+    ['Fix office Wi-Fi or network', 'Hello NJIRU, our office Wi-Fi or network needs attention.'],
+    ['Automate repetitive work', 'Hello NJIRU, I would like to automate some repetitive work.'],
+    ['Something else', 'Hello NJIRU, I have a question.']
+  ];
+
+  const menu = document.createElement('nav');
+  menu.id = 'wa-menu';
+  menu.hidden = true;
+  menu.setAttribute('aria-label', 'WhatsApp topics');
+  menu.innerHTML = '<p>How can we help?</p>' + options.map(([label, text]) =>
+    `<a href="${base}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener noreferrer">${label}</a>`).join('');
+  document.body.appendChild(menu);
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #wa-menu{position:fixed;right:1.25rem;bottom:5rem;z-index:41;width:16rem;max-width:calc(100vw - 2.5rem);max-height:calc(100dvh - 7rem);overflow:auto;background:#fff;border:1px solid #E2E4DF;border-radius:8px;box-shadow:0 12px 32px rgba(17,24,39,.14);padding:.5rem}
+    #wa-menu[hidden]{display:none}
+    #wa-menu p{padding:.5rem .75rem;font-size:13px;font-weight:600;color:#111827}
+    #wa-menu a{display:block;padding:.6rem .75rem;border-radius:8px;font-size:13px;color:#374151}
+    #wa-menu a:hover,#wa-menu a:focus-visible,#wa-menu a:active{background:#F1F2EF;color:#0F766E;box-shadow:inset 3px 0 0 #0F766E}
+    .wa-glow{transition:box-shadow .25s,border-color .25s}
+    .wa-glow:hover,.wa-glow:focus-visible,.wa-glow:active,.wa-glow[aria-expanded=true]{border-color:#0F766E;box-shadow:0 0 0 4px rgba(15,118,110,.18),0 0 22px 6px rgba(15,118,110,.45)}`;
+  document.head.appendChild(style);
+
+  const toggle = (open) => {
+    menu.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+  };
+  button.classList.add('wa-glow');
+  button.setAttribute('aria-controls', 'wa-menu');
+  button.setAttribute('aria-expanded', 'false');
+  button.addEventListener('click', (e) => { e.preventDefault(); toggle(menu.hidden); });
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) toggle(false); });
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target) && !button.contains(e.target)) toggle(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { toggle(false); button.focus(); } });
+});
+
+// Footer social icons (Font Awesome Free brand icons, CC BY 4.0, fontawesome.com)
+document.addEventListener('DOMContentLoaded', () => {
+  const nav = document.querySelector('footer nav');
+  if (!nav) return;
+  const whatsapp = nav.querySelector('a[href^="https://wa.me/"]');
+  [['LinkedIn', 'https://www.linkedin.com/company/njiru-ke/', '<svg viewBox="0 0 448 512" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg>'],
+   ['Facebook', 'https://www.facebook.com/share/1CoiTC2uhk/', '<svg viewBox="0 0 320 512" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></svg>']].forEach(([name, url, svg]) => {
+    nav.querySelectorAll('a[href="' + url + '"]').forEach((old) => old.remove());
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.title = 'NJIRU on ' + name;
+    a.setAttribute('aria-label', 'NJIRU on ' + name);
+    a.className = 'inline-flex items-center justify-center w-7 h-7 border border-graphite-border bg-graphite-surface text-silver wa-glow';
+    a.style.borderRadius = '8px';
+    a.innerHTML = svg;
+    nav.insertBefore(a, whatsapp);
+  });
+});
