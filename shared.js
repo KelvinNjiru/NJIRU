@@ -589,7 +589,9 @@ document.addEventListener('DOMContentLoaded', () => {
     starter: ['Specific Service', 'I am interested in the Starter website package (from KES 15,000).'],
     business: ['CONNECT', 'I am interested in the Business website package (from KES 35,000).'],
     shop: ['CONNECT', 'I am interested in the Shop package with M-Pesa checkout (from KES 70,000).'],
-    custom: ['SCALE', 'I would like a quote for a Custom project.']
+    custom: ['SCALE', 'I would like a quote for a Custom project.'],
+    establish: ['Starting', 'I would like a quote for ESTABLISH business setup.'],
+    care: ['NJIRU Care', 'I would like a quote for NJIRU Care support.']
   };
   const plan = plans[new URLSearchParams(location.search).get('plan')];
   const box = document.getElementById('contact-context');
