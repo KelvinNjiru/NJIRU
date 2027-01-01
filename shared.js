@@ -586,7 +586,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // plan-prefill: "Ask about" on the pricing page fills in the contact form
 document.addEventListener('DOMContentLoaded', () => {
   const plans = {
-    starter: ['Specific Service', 'I am interested in the Starter website package (from KES 15,000).'],
+    starter: ['CONNECT', 'I am interested in the Starter website package (from KES 15,000).'],
     business: ['CONNECT', 'I am interested in the Business website package (from KES 35,000).'],
     shop: ['CONNECT', 'I am interested in the Shop package with M-Pesa checkout (from KES 70,000).'],
     custom: ['SCALE', 'I would like a quote for a Custom project.'],

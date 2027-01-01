@@ -56,4 +56,4 @@ npx tailwindcss@3.4.17 -i input.css -o styles.css --minify
 
 Pushing to `main` deploys the site. After changing `shared.js` or `styles.css`, raise the `?v=` number in the HTML files so browsers load the new copy.
 
-© 2026 NJIRU. All rights reserved.
+© 2027 NJIRU. All rights reserved.
